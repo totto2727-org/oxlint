@@ -153,6 +153,8 @@ const sharedConfig = {
     'react/jsx-filename-extension': ['error', { extensions: ['jsx', 'tsx'] }],
     // Allow JSX text. The default no-literals policy requires braces that jsx-curly-brace-presence removes.
     'react/jsx-no-literals': 'off',
+    // Wrapper components forward props to their children with JSX spread attributes.
+    'react/jsx-props-no-spreading': 'off',
     // Components that work together can share a module.
     'react/no-multi-comp': 'off',
     // The automatic JSX runtime does not need React in scope. Classic JSX can opt back in.
