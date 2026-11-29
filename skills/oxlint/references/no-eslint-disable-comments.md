@@ -30,7 +30,7 @@ console.log(1)
 
 Review the automatic fix before applying it.
 
-Add `// oxlint-disable-next-line rules/no-eslint-disable-comments -- reason` above the diagnostic line. Explain the exception in `reason`.
+The shared CI command rejects directives that explicitly suppress this policy rule.
 
 ## Source and tests
 
