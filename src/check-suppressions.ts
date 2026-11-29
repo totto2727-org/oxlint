@@ -55,7 +55,9 @@ const checkFile = async (path: string): Promise<void> => {
   if (!Predicate.isString(source)) {
     return
   }
-  const parsed = await parse(path, source)
+  // Oxlint parses JSX in JavaScript files before applying its filename policy.
+  const options = /\.[cm]?js$/iu.test(path) ? { lang: 'jsx' as const } : undefined
+  const parsed = await parse(path, source, options)
   parsed.errors.forEach(({ message }) => {
     process.stderr.write(`${path}: ${message}\n`)
     process.exitCode = 1

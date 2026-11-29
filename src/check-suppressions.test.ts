@@ -19,7 +19,7 @@ describe('suppression checks in CI', () => {
       // oxlint-disable-next-line node/no-sync -- Initialize the checkout before adding fixture files.
       execFileSync('git', ['init', '--quiet'], { cwd })
       await writeFile(
-        `${cwd}/example.tsx`,
+        `${cwd}/example.js`,
         [
           'export const text = "// oxlint-disable"',
           'export const view = <div>/* eslint-disable-line */</div>',
