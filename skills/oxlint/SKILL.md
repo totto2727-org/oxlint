@@ -46,6 +46,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [prefer-is-nullish](references/prefer-is-nullish.md)
 - [prefer-non-unknown-decode](references/prefer-non-unknown-decode.md)
 - [prefer-schema-format-validation](references/prefer-schema-format-validation.md)
+- [require-disable-next-line](references/require-disable-next-line.md)
 - [require-disable-reason](references/require-disable-reason.md)
 - [require-import-extension](references/require-import-extension.md)
 - [require-tagged-data](references/require-tagged-data.md)

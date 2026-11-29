@@ -46,11 +46,11 @@ runRuleTest('no-eslint-disable-comments', rule, {
     {
       code: '/* eslint-disable no-console */\nconsole.log(1)',
       errors: 1,
-      name: 'block eslint-disable is reported and fixed',
-      output: '/* oxlint-disable no-console */\nconsole.log(1)',
+      name: 'block eslint-disable requires manual narrowing',
     },
   ],
   valid: [
+    { code: '/* Example:\neslint-disable no-console */', name: 'multiline prose is allowed' },
     { code: '// oxlint-disable-next-line no-console\nconsole.log(1)', name: 'oxlint-disable comments are allowed' },
     { code: '// just a regular comment\nconst x = 1', name: 'regular comments are allowed' },
   ],

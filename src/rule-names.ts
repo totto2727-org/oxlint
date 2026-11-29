@@ -8,6 +8,7 @@ export const presetRuleNames = [
   'no-local-export-list',
   'no-redundant-alias',
   'no-string-style',
+  'require-disable-next-line',
   'require-disable-reason',
   'require-import-extension',
   'force-array-empty',

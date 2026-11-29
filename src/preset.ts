@@ -47,7 +47,7 @@ const sharedConfig = {
     suspicious: 'error',
   },
   jsPlugins: [fileURLToPath(new URL('plugin.js', import.meta.url))],
-  options: { typeAware: true },
+  options: { respectEslintDisableDirectives: false, typeAware: true },
   overrides: [
     {
       // Scope the whole Vitest plugin so its category rules cannot run on application or type-only files.

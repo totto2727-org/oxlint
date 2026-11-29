@@ -2,27 +2,27 @@ import { describe, expect, test } from 'vite-plus/test'
 
 import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
-import { hasDisableReason, isOxlintDisableDirective, requireDisableReason as rule } from './require-disable-reason.ts'
+import { hasDisableReason, getOxlintDisableDirective, requireDisableReason as rule } from './require-disable-reason.ts'
 
 describe('oxlint disable directive detection', () => {
   test('oxlint-disable matches', () => {
-    expect(isOxlintDisableDirective(' oxlint-disable')).toBe(true)
+    expect(getOxlintDisableDirective(' oxlint-disable')).toBe('oxlint-disable')
   })
 
   test('oxlint-disable-next-line with rule matches', () => {
-    expect(isOxlintDisableDirective(' oxlint-disable-next-line rules/no-let')).toBe(true)
+    expect(getOxlintDisableDirective(' oxlint-disable-next-line rules/no-let')).toBe('oxlint-disable-next-line')
   })
 
   test('oxlint-disable-line matches', () => {
-    expect(isOxlintDisableDirective(' oxlint-disable-line rules/no-let')).toBe(true)
+    expect(getOxlintDisableDirective(' oxlint-disable-line rules/no-let')).toBe('oxlint-disable-line')
   })
 
   test('eslint-disable does not match', () => {
-    expect(isOxlintDisableDirective(' eslint-disable')).toBe(false)
+    expect(getOxlintDisableDirective(' eslint-disable')).toBeUndefined()
   })
 
   test('regular comment does not match', () => {
-    expect(isOxlintDisableDirective(' some comment')).toBe(false)
+    expect(getOxlintDisableDirective(' some comment')).toBeUndefined()
   })
 })
 
