@@ -145,6 +145,8 @@ const sharedConfig = {
     'oxc/no-optional-chaining': 'off',
     // The eslint/prefer-object-spread rule recommends the syntax this rule bans.
     'oxc/no-rest-spread-properties': 'off',
+    // Custom components can accept className and style as part of their public props.
+    'react/forbid-component-props': 'off',
     // Use the same arrow form for named and inline React components.
     'react/function-component-definition': [
       'error',
