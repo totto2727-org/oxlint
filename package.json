@@ -7,9 +7,6 @@
     "type": "git",
     "url": "git+https://github.com/totto2727-org/oxlint.git"
   },
-  "bin": {
-    "oxlint-check-suppressions": "./dist/check-suppressions.js"
-  },
   "files": [
     "dist",
     "THIRD-PARTY-NOTICES.md"
@@ -44,7 +41,6 @@
   "dependencies": {
     "@oxlint/plugins": "^1.94.0",
     "effect": "^4.1.5",
-    "oxc-parser": "^0.159.0",
     "oxlint": "^1.94.0",
     "typescript-api": "npm:typescript@^6.0.3"
   },

@@ -38,6 +38,11 @@ describe('recognition of ESLint disable directives', () => {
 runRuleTest('no-eslint-disable-comments', rule, {
   invalid: [
     {
+      code: 'debugger // eslint-disable-line rules/no-eslint-disable-comments -- self',
+      errors: 1,
+      name: 'same-line ESLint alias targeting the policy rule requires manual narrowing',
+    },
+    {
       code: '// eslint-disable-next-line no-console\nconsole.log(1)',
       errors: 1,
       name: 'line eslint-disable-next-line is reported and fixed',

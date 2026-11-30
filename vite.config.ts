@@ -32,7 +32,7 @@ export default defineConfig({
   pack: {
     clean: true,
     dts: true,
-    entry: ['src/check-suppressions.ts', 'src/plugin.ts', 'src/preset.ts', 'src/application.ts', 'src/library.ts'],
+    entry: ['src/plugin.ts', 'src/preset.ts', 'src/application.ts', 'src/library.ts'],
     format: ['esm'],
     platform: 'neutral',
   },
@@ -48,14 +48,9 @@ export default defineConfig({
       check: {
         command: 'vp check',
       },
-      'check-suppressions': {
-        command: 'node dist/check-suppressions.js',
-        dependsOn: ['build'],
-        cache: false,
-      },
       ci: {
         command: '',
-        dependsOn: ['check', 'test', 'package', 'check-suppressions'],
+        dependsOn: ['check', 'test', 'package'],
       },
       fix: {
         command: 'vp check --fix',
