@@ -153,6 +153,8 @@ Set the rule's `checkPatterns` option to match specific package paths if those p
 Use `import { Effect, Schema } from 'effect'` and `import { HttpClient } from 'effect/http'` instead of namespace imports or individual module subpaths.
 The rule treats a single segment that does not start with an uppercase letter as a category without checking the installed package's export map.
 This convention also applies to legacy `effect/unstable/<category>` paths. The documented Schema JIT side-effect entry remains allowed.
+Use the public nested UI entries in Effect 4.2 for rendering, Kit components and testing: `effect/ui/html`, `effect/ui/kit`, `effect/ui/html/testing` and `effect/ui/testing`.
+The standalone `effect/ui/html/HtmlServerHttp`, `effect/ui/html/HtmlServerVite` and `effect/ui/html/MarkdownVite` entries are also allowed. Effect keeps these integrations separate from the browser category.
 
 `no-raw-crypto` reports references to the global Web Crypto object, including access through `globalThis`, `global`, `self` and `window`.
 It reports these references inside `Effect.tryPromise` callbacks as well.
