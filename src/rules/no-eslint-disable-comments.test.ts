@@ -38,6 +38,11 @@ describe('recognition of ESLint disable directives', () => {
 runRuleTest('no-eslint-disable-comments', rule, {
   invalid: [
     {
+      code: 'debugger // eslint-disable-line rules/no-eslint-disable-comments -- self',
+      errors: 1,
+      name: 'same-line ESLint alias targeting the policy rule requires manual narrowing',
+    },
+    {
       code: '// eslint-disable-next-line no-console\nconsole.log(1)',
       errors: 1,
       name: 'line eslint-disable-next-line is reported and fixed',
@@ -46,11 +51,11 @@ runRuleTest('no-eslint-disable-comments', rule, {
     {
       code: '/* eslint-disable no-console */\nconsole.log(1)',
       errors: 1,
-      name: 'block eslint-disable is reported and fixed',
-      output: '/* oxlint-disable no-console */\nconsole.log(1)',
+      name: 'block eslint-disable requires manual narrowing',
     },
   ],
   valid: [
+    { code: '/* Example:\neslint-disable no-console */', name: 'multiline prose is allowed' },
     { code: '// oxlint-disable-next-line no-console\nconsole.log(1)', name: 'oxlint-disable comments are allowed' },
     { code: '// just a regular comment\nconst x = 1', name: 'regular comments are allowed' },
   ],

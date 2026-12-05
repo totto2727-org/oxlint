@@ -28,8 +28,9 @@ import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
-// oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all 41 rule modules in the exported registry.
+// oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
+import { requireDisableNextLine } from './rules/require-disable-next-line.ts'
 import { requireDisableReason } from './rules/require-disable-reason.ts'
 import { requireImportExtension } from './rules/require-import-extension.ts'
 import { requireTaggedData } from './rules/require-tagged-data.ts'
@@ -79,6 +80,7 @@ const plugin = {
     'prefer-is-nullish': preferIsNullish,
     'prefer-non-unknown-decode': preferNonUnknownDecode,
     'prefer-schema-format-validation': preferSchemaFormatValidation,
+    'require-disable-next-line': requireDisableNextLine,
     'require-disable-reason': requireDisableReason,
     'require-import-extension': requireImportExtension,
     'require-tagged-data': requireTaggedData,

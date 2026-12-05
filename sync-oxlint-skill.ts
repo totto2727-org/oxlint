@@ -48,7 +48,12 @@ const { ruleArticles, ruleMarkdown } = (await import(pathToFileURL(path.join(doc
 const { externalEffectRuleNames } = (await import(pathToFileURL(path.join(docs, 'src/content/policies.ts')).href)) as {
   externalEffectRuleNames: string[]
 }
-const localRuleNames = new Set(['consistent-import-extension', 'effect-tracing', 'no-raw-crypto'])
+const localRuleNames = new Set([
+  'consistent-import-extension',
+  'effect-tracing',
+  'no-raw-crypto',
+  'require-disable-next-line',
+])
 const importedArticles = ruleArticles.filter(({ name }) => !localRuleNames.has(name))
 const maintainedRuleNames = [...externalEffectRuleNames, ...localRuleNames]
 const ids = Object.keys(plugin.rules).toSorted()

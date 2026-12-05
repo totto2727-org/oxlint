@@ -4,7 +4,7 @@ Use Oxlint suppression directives instead of ESLint directives.
 
 ## Purpose and behavior
 
-The rule detects eslint-disable, eslint-disable-line and eslint-disable-next-line in line and block comments. Fixes replace the directive name and keep the rule list and reason. To require a reason for each suppression, also enable [require-disable-reason](require-disable-reason.md).
+The rule detects eslint-disable, eslint-disable-line and eslint-disable-next-line in line and block comments. The automatic fix preserves the rule list and reason on next-line directives. Move broader exceptions above the affected lines manually. To require a reason for each suppression, also enable [require-disable-reason](require-disable-reason.md).
 
 ## Options
 
@@ -30,7 +30,7 @@ console.log(1)
 
 Review the automatic fix before applying it.
 
-Add `// oxlint-disable-next-line rules/no-eslint-disable-comments -- reason` above the diagnostic line. Explain the exception in `reason`.
+The shared CI command rejects directives that explicitly suppress this policy rule.
 
 ## Source and tests
 

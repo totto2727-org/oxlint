@@ -15,6 +15,8 @@ For a `rules/<id>` diagnostic, open the matching [Oxlint skill rule page](skills
 The preset reports policy violations, such as `rules/no-let` for a `let` declaration.
 `rules/no-for-loops` reports `for`, `for...of`, `for...in`, and `for await...of`.
 Use collection combinators, `Effect.forEach`, or `Stream.runForEach` when they express the same behavior.
+The shared presets require a reasoned `oxlint-disable-next-line` for inline exceptions and enable the rule that reports ESLint aliases.
+Oxlint can hide these diagnostics when an Oxlint or ESLint directive disables all rules or the reporting rule on the diagnostic line.
 If a loop is necessary, add `oxlint-disable-next-line rules/no-for-loops -- <reason>` above it.
 `rules/no-local-export-list` requires named exports at their declarations, such as `export const value`, instead of a separate `export { value }`.
 Use `export { value } from './source.ts'` to re-export from another module. Empty `export {}` module markers are allowed.
