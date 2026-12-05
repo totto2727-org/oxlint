@@ -31,12 +31,18 @@ describe('extraction of Effect runtime method names', () => {
 // oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers cases synchronously during test collection.
 runRuleTest('no-effect-runtime-run', rule, {
   invalid: [
-    { code: 'Effect.runPromise(program)', errors: 1, name: 'Effect.runPromise is reported' },
-    { code: 'Effect.runPromiseExit(program)', errors: 1, name: 'Effect.runPromiseExit is reported' },
-    { code: 'Effect.runSync(program)', errors: 1, name: 'Effect.runSync is reported' },
-    { code: 'Effect.runFork(program)', errors: 1, name: 'Effect.runFork is reported' },
-    { code: 'NodeRuntime.runMain(program)', errors: 1, name: 'NodeRuntime.runMain is reported' },
-    { code: 'runtime.runSync(handler)', errors: 1, name: 'runtime.runSync is reported by method name' },
+    { code: 'const work = () => Effect.runPromise(program)', errors: 1, name: 'arrow function' },
+    { code: 'function work() { return Effect.runPromiseExit(program) }', errors: 1, name: 'function declaration' },
+    { code: 'const worker = { fetch() { return Effect.runSync(program) } }', errors: 1, name: 'object method' },
+    { code: 'app.start(() => Effect.runFork(program))', errors: 1, name: 'callback at a module-level call' },
+    { code: 'export const work = function () { NodeRuntime.runMain(program) }', errors: 1, name: 'function value' },
+    { code: 'class Worker { data = runtime.runSync(handler) }', errors: 1, name: 'instance field initializer' },
+    { code: 'class Worker { static { Effect.runSync(program) } }', errors: 1, name: 'static block' },
   ],
-  valid: [{ code: 'program.pipe(Effect.provide(layer))', name: 'Effect composition is allowed' }],
+  valid: [
+    { code: 'const work = () => program.pipe(Effect.provide(layer))', name: 'Effect composition is allowed' },
+    { code: 'NodeRuntime.runMain(program)', name: 'direct entrypoint call' },
+    { code: 'const data = await Effect.runPromise(program)', name: 'module initialization with top-level await' },
+    { code: 'if (enable) { runtime.runSync(program) }', name: 'module-level conditional' },
+  ],
 })

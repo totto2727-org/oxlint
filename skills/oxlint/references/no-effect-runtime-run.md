@@ -4,7 +4,7 @@ Keep runtime execution at documented boundaries.
 
 ## Purpose and behavior
 
-The rule reports member calls named runCallback, runFork, runMain, runPromise, runPromiseExit or runSync on any receiver. The rule ignores bracket calls but does not exempt top-level entrypoints. Give a suppression reason at execution boundaries. Compose effects elsewhere.
+The rule reports member calls named runCallback, runFork, runMain, runPromise, runPromiseExit or runSync on any receiver inside a function, callback, method, or class member. It ignores bracket calls and allows direct module-level execution. Compose effects in functions. Give a suppression reason for a separate execution boundary that the host must call from a function.
 
 ## Options
 
@@ -15,13 +15,13 @@ No configurable options. Enable with `"rules/no-effect-runtime-run": "error"`.
 Examples cover this rule only. They may omit imports or declarations.
 
 ```tsx
-Effect.runPromise(program)
+const run = () => Effect.runPromise(program)
 ```
 
 ## Valid example
 
 ```tsx
-program.pipe(Effect.provide(layer))
+NodeRuntime.runMain(program.pipe(Effect.provide(layer)))
 ```
 
 ## Fixes and exceptions
