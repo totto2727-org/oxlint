@@ -83,6 +83,16 @@ const sharedConfig = {
       files: ['**/*.d.ts'],
       rules: { 'import/unambiguous': 'off' },
     },
+    {
+      // Vite, Playwright and Alchemy load their configuration as a default export.
+      files: [
+        '**/vite.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/*.vite.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/playwright.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/alchemy.run.{js,mjs,cjs,ts,mts,cts}',
+      ],
+      rules: { 'import/no-default-export': 'off' },
+    },
   ],
   plugins,
   rules: {

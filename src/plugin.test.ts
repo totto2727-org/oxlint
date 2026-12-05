@@ -162,6 +162,20 @@ describe('standard rule options', () => {
     expect(productionRules['import/unambiguous']).toBeUndefined()
   })
 
+  test('limits framework default exports to conventional configuration names', () => {
+    expect(preset.overrides.filter((override) => 'import/no-default-export' in override.rules)).toStrictEqual([
+      {
+        files: [
+          '**/vite.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/*.vite.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/playwright.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/alchemy.run.{js,mjs,cjs,ts,mts,cts}',
+        ],
+        rules: { 'import/no-default-export': 'off' },
+      },
+    ])
+  })
+
   test('allows magic numbers only in test files', () => {
     expect(productionRules['no-magic-numbers']).toStrictEqual([
       'error',

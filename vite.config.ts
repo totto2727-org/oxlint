@@ -5,7 +5,6 @@ import libraryPreset from './src/library.ts'
 
 const ignorePatterns = await generateIgnorePatterns(new URL('.', import.meta.url))
 
-// oxlint-disable-next-line import/no-default-export -- Vite+ reads its configuration from the default export.
 export default defineConfig({
   fmt: {
     arrowParens: 'always',
