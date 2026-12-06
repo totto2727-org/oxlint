@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 // oxlint-disable-next-line rules/no-node-imports -- Resolve the CLI entry point relative to its installed package.
 import { fileURLToPath } from 'node:url'
 
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test } from '@effect/vitest'
 
 import preset from './preset.ts'
 

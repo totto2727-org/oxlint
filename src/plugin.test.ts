@@ -1,6 +1,6 @@
+import { describe, expect, test } from '@effect/vitest'
 import { Array, Predicate } from 'effect'
 import type { OxlintConfig } from 'oxlint'
-import { describe, expect, test } from 'vite-plus/test'
 
 import applicationPreset from './application.ts'
 import libraryPreset from './library.ts'

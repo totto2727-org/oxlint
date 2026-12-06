@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test } from '@effect/vitest'
 
 import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 

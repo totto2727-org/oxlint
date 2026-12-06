@@ -7,9 +7,9 @@ import { rm } from 'node:fs/promises'
 // oxlint-disable-next-line rules/no-node-imports -- RuleTester receives absolute filesystem paths.
 import path from 'node:path'
 
+import { afterAll, describe } from '@effect/vitest'
 import { Array, Data, Predicate } from 'effect'
 import { RuleTester } from 'oxlint/plugins-dev'
-import { afterAll, describe } from 'vite-plus/test'
 
 import { noBigintLiterals } from './no-bigint-literals.ts'
 import { noImportFromBarrelPackage } from './no-import-from-barrel-package.ts'

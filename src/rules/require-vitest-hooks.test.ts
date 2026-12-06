@@ -5,7 +5,7 @@ import { requireVitestHooks as rule } from './require-vitest-hooks.ts'
 runRuleTest('require-vitest-hooks', rule, {
   invalid: [
     { code: "import { test } from 'vitest'; resetDb(); test('case', run)", errors: 1, filename: 'ordinary-name.ts' },
-    { code: "import { beforeEach, vi } from 'vite-plus/test'; vi.clearAllMocks(); beforeEach(reset)", errors: 1 },
+    { code: "import { beforeEach, vi } from '@effect/vitest'; vi.clearAllMocks(); beforeEach(reset)", errors: 1 },
     { code: "import { describe as suite } from 'vitest'; suite('suite', () => { resetDb(); counter = 0 })", errors: 2 },
     {
       code: "import * as v from 'vitest'; v.describe.each(items)('suite', () => { v.vi.resetAllMocks(); v.test('case', run) })",
