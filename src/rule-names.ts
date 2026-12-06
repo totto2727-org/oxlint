@@ -16,6 +16,7 @@ export const presetRuleNames = [
   'force-predicate',
   'force-string-empty',
   'no-effect-import-as',
+  'no-effect-provide',
   'no-effect-runtime-run',
   'no-effect-subpath-import',
   'no-bigint-literals',

@@ -170,6 +170,10 @@ See the [Digest service](https://github.com/Effect-TS/effect/blob/effect%404.1.5
 
 ### Effect errors and validation
 
+`no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.
+True composition roots and test harnesses legitimately supply dependencies. Put each provision call on its own line, with an `oxlint-disable-next-line rules/no-effect-provide -- <reason>` immediately above it. Explain why that call belongs at the boundary and what it supplies. No filename or location is exempt.
+Creating `Context` values or combining independent layers with `Layer.merge` or `Layer.mergeAll` does not supply a dependency and needs no exception. See [the rule reference](skills/oxlint/references/no-effect-provide.md).
+
 `require-tagged-error` reports direct construction and subclassing of native errors and untagged `Data.Error`.
 Use `Data.TaggedError` or `Schema.TaggedError` for application errors whether or not they have a `cause`.
 If an error wraps a previous failure, retain the original value in a required `cause` field.

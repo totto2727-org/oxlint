@@ -86,6 +86,7 @@ describe('standard rule policy', () => {
     'eslint/preserve-caught-error',
     'rules/no-direct-tag-access',
     'rules/no-effect-import-as',
+    'rules/no-effect-provide',
     'rules/no-effect-runtime-run',
     'rules/no-effect-subpath-import',
     'rules/no-fetch',

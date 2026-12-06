@@ -6,6 +6,7 @@ import { forcePredicate } from './rules/force-predicate.ts'
 import { forceStringEmpty } from './rules/force-string-empty.ts'
 import { noDirectTagAccess } from './rules/no-direct-tag-access.ts'
 import { noEffectImportAs } from './rules/no-effect-import-as.ts'
+import { noEffectProvide } from './rules/no-effect-provide.ts'
 import { noEffectRuntimeRun } from './rules/no-effect-runtime-run.ts'
 import { noEffectSubpathImport } from './rules/no-effect-subpath-import.ts'
 import { noErrorPropertyAccess } from './rules/no-error-property-access.ts'
@@ -27,8 +28,8 @@ import { noStringStyle } from './rules/no-string-style.ts'
 import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
-import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
+import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
 import { requireDisableNextLine } from './rules/require-disable-next-line.ts'
 import { requireDisableReason } from './rules/require-disable-reason.ts'
@@ -54,6 +55,7 @@ const plugin = {
     'no-bigint-literals': noBigintLiterals,
     'no-direct-tag-access': noDirectTagAccess,
     'no-effect-import-as': noEffectImportAs,
+    'no-effect-provide': noEffectProvide,
     'no-effect-runtime-run': noEffectRuntimeRun,
     'no-effect-subpath-import': noEffectSubpathImport,
     'no-error-property-access': noErrorPropertyAccess,
