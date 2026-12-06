@@ -1,5 +1,7 @@
-import type { ESTree, Rule } from '@oxlint/plugins'
+import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
+
+import { hasProperty, isReportable } from '#src/helpers.ts'
 
 const RUNTIME_METHODS: ReadonlySet<string> = new Set([
   'runCallback',
@@ -9,18 +11,6 @@ const RUNTIME_METHODS: ReadonlySet<string> = new Set([
   'runPromiseExit',
   'runSync',
 ])
-
-const NESTED_BOUNDARIES: ReadonlySet<string> = new Set([
-  'ArrowFunctionExpression',
-  'FunctionDeclaration',
-  'FunctionExpression',
-  'MethodDefinition',
-  'PropertyDefinition',
-  'StaticBlock',
-])
-
-const isNestedBoundary = (node: unknown): boolean =>
-  Predicate.hasProperty(node, 'type') && Predicate.isString(node.type) && NESTED_BOUNDARIES.has(node.type)
 
 export const getRuntimeMethod = (node: unknown): string | undefined => {
   if (
@@ -37,14 +27,16 @@ export const getRuntimeMethod = (node: unknown): string | undefined => {
   return undefined
 }
 
+const isRuntimeCallee = (node: unknown): boolean => Predicate.isNotNullish(getRuntimeMethod(node))
+
 export const noEffectRuntimeRun: Rule = {
-  create(context) {
+  create(context: Context) {
     return {
-      CallExpression(node: ESTree.CallExpression) {
-        if (Predicate.isNullish(getRuntimeMethod(node.callee))) {
+      CallExpression(node: unknown) {
+        if (!isReportable(node) || !Predicate.isObject(node) || !hasProperty(node, 'callee')) {
           return
         }
-        if (!context.sourceCode.getAncestors(node).some((ancestor) => isNestedBoundary(ancestor))) {
+        if (!isRuntimeCallee(node['callee'])) {
           return
         }
         context.report({
