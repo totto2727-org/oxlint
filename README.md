@@ -18,6 +18,8 @@ Use collection combinators, `Effect.forEach`, or `Stream.runForEach` when they e
 The shared presets require a reasoned `oxlint-disable-next-line` for inline exceptions and enable the rule that reports ESLint aliases.
 Oxlint can hide these diagnostics when an Oxlint or ESLint directive disables all rules or the reporting rule on the diagnostic line.
 If a loop is necessary, add `oxlint-disable-next-line rules/no-for-loops -- <reason>` above it.
+The application preset reports empty object literals with [`rules/no-empty-object`](skills/oxlint/references/no-empty-object.md).
+Represent an absent value explicitly instead of using an empty object as a placeholder.
 `rules/no-local-export-list` requires named exports at their declarations, such as `export const value`, instead of a separate `export { value }`.
 Use `export { value } from './source.ts'` to re-export from another module. Empty `export {}` module markers are allowed.
 Tests use the same general rules as application files, plus Vitest rules for `*.test.ts` and `*.test.tsx`.
@@ -74,9 +76,9 @@ When native and custom rules conflict or report the same issue, the preset favor
 The default package export is the plugin.
 All plugin rule IDs use the `rules/` prefix.
 The `/preset` and `/preset/application` exports use the same application settings.
-The `/preset/library` export changes only the tracing policy.
-In a workspace with both kinds of code, extend `/preset` and set `['error', 'library']` on `rules/effect-tracing` for library files in `overrides`.
-The named export `presetRuleNames` lists enabled custom rules.
+The `/preset/library` export changes the tracing policy and leaves `rules/no-empty-object` off. Libraries can enable it with `'rules/no-empty-object': 'error'` in `rules`.
+In a workspace with both kinds of code, extend `/preset` and set `['error', 'library']` on `rules/effect-tracing` for library files in `overrides`. Set `rules/no-empty-object` to `'off'` in that override to match the library preset.
+The named export `presetRuleNames` lists the custom rules enabled in the application preset.
 The `compatibilityRuleNames` export is empty.
 
 See [the preset source](https://github.com/totto2727-org/oxlint/blob/main/src/preset.ts) for conflict resolutions and their reasons.

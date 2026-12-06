@@ -188,12 +188,13 @@ describe('standard rule options', () => {
   test('uses application mode for the standard preset', () => {
     expect(preset).toStrictEqual(applicationPreset)
     expect(productionRules['rules/effect-tracing']).toStrictEqual(['error', 'application'])
+    expect(productionRules['rules/no-empty-object']).toBe('error')
   })
 
-  test('changes only the tracing policy in library mode', () => {
+  test('changes tracing and leaves empty-object enforcement opt-in in library mode', () => {
     expect(libraryPreset).toStrictEqual({
       ...preset,
-      rules: { ...productionRules, 'rules/effect-tracing': ['error', 'library'] },
+      rules: { ...productionRules, 'rules/effect-tracing': ['error', 'library'], 'rules/no-empty-object': 'off' },
     })
   })
 })

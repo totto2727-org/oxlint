@@ -52,6 +52,7 @@ const localRuleNames = new Set([
   'consistent-import-extension',
   'effect-tracing',
   'no-effect-provide',
+  'no-empty-object',
   'no-raw-crypto',
   'require-disable-next-line',
 ])

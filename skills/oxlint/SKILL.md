@@ -23,6 +23,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-effect-provide](references/no-effect-provide.md)
 - [no-effect-runtime-run](references/no-effect-runtime-run.md)
 - [no-effect-subpath-import](references/no-effect-subpath-import.md)
+- [no-empty-object](references/no-empty-object.md)
 - [no-error-property-access](references/no-error-property-access.md)
 - [no-eslint-disable-comments](references/no-eslint-disable-comments.md)
 - [no-fetch](references/no-fetch.md)

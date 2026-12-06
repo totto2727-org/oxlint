@@ -19,6 +19,7 @@ export const presetRuleNames = [
   'no-effect-provide',
   'no-effect-runtime-run',
   'no-effect-subpath-import',
+  'no-empty-object',
   'no-bigint-literals',
   'no-direct-tag-access',
   'no-opaque-instance-fields',
