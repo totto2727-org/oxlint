@@ -10,7 +10,7 @@ An object with a property or a spread is not an empty literal. The rule does not
 
 ## Options
 
-The rule has no options. The application preset enables it. To enable it in a library or a custom config, add `'rules/no-empty-object': 'error'` to `rules` in a config that loads the plugin.
+The rule has no options. The shared presets enable it as `error` for both applications and libraries. In a custom config that loads the plugin, add `'rules/no-empty-object': 'error'` to `rules`.
 
 ## Invalid example
 

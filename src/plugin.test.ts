@@ -10,7 +10,7 @@ import preset from './preset.ts'
 const checkedPreset: OxlintConfig = preset
 const vitest = checkedPreset.overrides?.[0]
 const vitestRules = vitest?.rules
-const productionRules = checkedPreset.rules ?? {}
+const productionRules: NonNullable<OxlintConfig['rules']> = preset.rules
 
 const getStandaloneExpect = (): { functions: unknown; severity: unknown } => {
   const setting = vitestRules?.['vitest/no-standalone-expect']
@@ -191,10 +191,10 @@ describe('standard rule options', () => {
     expect(productionRules['rules/no-empty-object']).toBe('error')
   })
 
-  test('changes tracing and leaves empty-object enforcement opt-in in library mode', () => {
+  test('changes only tracing in library mode', () => {
     expect(libraryPreset).toStrictEqual({
       ...preset,
-      rules: { ...productionRules, 'rules/effect-tracing': ['error', 'library'], 'rules/no-empty-object': 'off' },
+      rules: { ...productionRules, 'rules/effect-tracing': ['error', 'library'] },
     })
   })
 })

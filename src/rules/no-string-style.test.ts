@@ -20,7 +20,7 @@ describe('string style attribute detection', () => {
       hasStringStyleValue({
         name: { name: 'style', type: 'JSXIdentifier' },
         type: 'JSXAttribute',
-        value: { expression: {}, type: 'JSXExpressionContainer' },
+        value: { expression: { properties: [], type: 'ObjectExpression' }, type: 'JSXExpressionContainer' },
       }),
     ).toBe(false)
   })

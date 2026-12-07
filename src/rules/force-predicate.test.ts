@@ -31,11 +31,15 @@ describe('nullish operand classification', () => {
 
 describe('typeof operand recognition', () => {
   test('typeof UnaryExpression returns "typeof"', () => {
-    expect(getTypeofType({ argument: {}, operator: 'typeof', type: 'UnaryExpression' })).toBe('typeof')
+    expect(
+      getTypeofType({ argument: { name: 'value', type: 'Identifier' }, operator: 'typeof', type: 'UnaryExpression' }),
+    ).toBe('typeof')
   })
 
   test('rejects unary expressions with another operator', () => {
-    expect(getTypeofType({ argument: {}, operator: '!', type: 'UnaryExpression' })).toBeUndefined()
+    expect(
+      getTypeofType({ argument: { name: 'value', type: 'Identifier' }, operator: '!', type: 'UnaryExpression' }),
+    ).toBeUndefined()
   })
 
   test('rejects other AST node types', () => {

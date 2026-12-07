@@ -28,7 +28,6 @@ const plugins = [
   'unicorn',
 ] satisfies NonNullable<OxlintConfig['plugins']>
 
-const emptyObjectRule = 'no-empty-object'
 const testRule = 'require-vitest-hooks'
 
 // File lines (300 to 600), function lines (50 to 100), and statements per function (10 to 20) are temporarily relaxed.
@@ -98,9 +97,7 @@ const sharedConfig = {
   plugins,
   rules: {
     ...Object.fromEntries(
-      presetRuleNames
-        .filter((name) => name !== testRule && name !== emptyObjectRule)
-        .map((name) => [`rules/${name}`, 'error'] as const),
+      presetRuleNames.filter((name) => name !== testRule).map((name) => [`rules/${name}`, 'error'] as const),
     ),
     'eslint/func-style': ['error', 'expression'],
     'eslint/max-lines': ['error', maxFileLines],
@@ -209,12 +206,8 @@ const sharedConfig = {
 } satisfies OxlintConfig
 
 const modeRules = {
-  application: { 'rules/effect-tracing': ['error', 'application'], [`rules/${emptyObjectRule}`]: 'error' },
-  library: {
-    'rules/effect-tracing': ['error', 'library'],
-    // Library adapters can need literal empty objects for host contracts. Make this policy opt-in for libraries.
-    [`rules/${emptyObjectRule}`]: 'off',
-  },
+  application: { 'rules/effect-tracing': ['error', 'application'] },
+  library: { 'rules/effect-tracing': ['error', 'library'] },
 } satisfies Record<string, NonNullable<OxlintConfig['rules']>>
 
 type PresetMode = keyof typeof modeRules
