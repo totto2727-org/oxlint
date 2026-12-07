@@ -14,12 +14,12 @@ const tester = new RuleTester({ languageOptions: { parserOptions: { lang: 'ts' }
 const roots: string[] = []
 class MissingFixtureFile extends Data.TaggedError('MissingFixtureFile')<{ file: string }> {}
 
-const runNodeServices = async <A, E>(effect: Effect.Effect<A, E, NodeServices.NodeServices>): Promise<A> => {
-  // oxlint-disable-next-line rules/no-effect-provide -- RuleTester registers cases synchronously outside @effect/vitest layers.
-  const provided = Effect.provide(effect, NodeServices.layer)
+const runNodeServices = async <A, E>(effect: Effect.Effect<A, E, NodeServices.NodeServices>): Promise<A> =>
   // oxlint-disable-next-line rules/no-effect-runtime-run -- RuleTester needs materialized fixtures before describe runs and cleans them up in afterAll.
-  return Effect.runPromise(provided)
-}
+  Effect.runPromise(
+    // oxlint-disable-next-line rules/no-effect-provide -- RuleTester registers cases synchronously outside @effect/vitest layers.
+    Effect.provide(effect, NodeServices.layer),
+  )
 
 const fixture = async (
   files: Record<string, string>,
