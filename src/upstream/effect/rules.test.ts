@@ -1,10 +1,8 @@
 // Acceptance cases adapted from Effect-TS/effect at b1d200c40a1dad69def51ebdbf0a1a612a12b8ac.
 // MIT, Copyright (c) 2023 Effectful Technologies Inc. See THIRD-PARTY-NOTICES.md.
-// oxlint-disable-next-line rules/no-node-imports -- RuleTester needs real package and barrel fixtures on disk and cleans them up in afterAll.
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
-
+import { NodeServices } from '@effect/platform-node'
 import { afterAll, describe } from '@effect/vitest'
-import { Data, Predicate } from 'effect'
+import { Data, Effect, FileSystem, Path, Predicate } from 'effect'
 import { RuleTester } from 'oxlint/plugins-dev'
 
 import { noBigintLiterals } from './no-bigint-literals.ts'
@@ -14,33 +12,45 @@ import { noUnusedInternal } from './no-unused-internal.ts'
 
 const tester = new RuleTester({ languageOptions: { parserOptions: { lang: 'ts' } } })
 const roots: string[] = []
-const fixtureRoot = `${process.cwd()}/tmp`
 class MissingFixtureFile extends Data.TaggedError('MissingFixtureFile')<{ file: string }> {}
 
-const parentDirectory = (filename: string): string => {
-  const slash = filename.lastIndexOf('/')
-  return slash === -1 ? '.' : filename.slice(0, slash)
-}
-
-const writeFixtureFile = async (filename: string, code: string): Promise<void> => {
-  await mkdir(parentDirectory(filename), { recursive: true })
-  await writeFile(filename, code)
+const runNodeServices = async <A, E>(effect: Effect.Effect<A, E, NodeServices.NodeServices>): Promise<A> => {
+  // oxlint-disable-next-line rules/no-effect-provide -- RuleTester registers cases synchronously outside @effect/vitest layers.
+  const provided = Effect.provide(effect, NodeServices.layer)
+  // oxlint-disable-next-line rules/no-effect-runtime-run -- RuleTester needs materialized fixtures before describe runs and cleans them up in afterAll.
+  return Effect.runPromise(provided)
 }
 
 const fixture = async (
   files: Record<string, string>,
   file: string,
-): Promise<{ code: string; cwd: string; filename: string }> => {
-  await mkdir(fixtureRoot, { recursive: true })
-  const cwd = await mkdtemp(`${fixtureRoot}/effect-rule-`)
-  roots.push(cwd)
-  await Promise.all(Object.entries(files).map(async ([name, code]) => writeFixtureFile(`${cwd}/${name}`, code)))
-  const code = files[file]
-  if (Predicate.isNullish(code)) {
-    throw new MissingFixtureFile({ file })
-  }
-  return { code, cwd, filename: `${cwd}/${file}` }
-}
+): Promise<{ code: string; cwd: string; filename: string }> =>
+  runNodeServices(
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem
+      const path = yield* Path.Path
+      const fixtureRoot = path.resolve('tmp')
+      yield* fs.makeDirectory(fixtureRoot, { recursive: true })
+      const cwd = yield* fs.makeTempDirectory({ directory: fixtureRoot, prefix: 'effect-rule-' })
+      roots.push(cwd)
+      yield* Effect.forEach(
+        Object.entries(files),
+        ([name, code]) => {
+          const filename = path.join(cwd, name)
+          return Effect.andThen(
+            fs.makeDirectory(path.dirname(filename), { recursive: true }),
+            fs.writeFileString(filename, code),
+          )
+        },
+        { concurrency: 'unbounded' },
+      )
+      const code = files[file]
+      if (Predicate.isNullish(code)) {
+        return yield* new MissingFixtureFile({ file })
+      }
+      return { code, cwd, filename: path.join(cwd, file) }
+    }),
+  )
 
 const bigintTests: RuleTester.TestCases = {
   invalid: [
@@ -199,7 +209,14 @@ const unusedInternalTests: RuleTester.TestCases = {
 
 describe('incorporated Effect rules', () => {
   afterAll(async () => {
-    await Promise.all(roots.map(async (root) => rm(root, { force: true, recursive: true })))
+    await runNodeServices(
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem
+        yield* Effect.forEach(roots, (root) => fs.remove(root, { force: true, recursive: true }), {
+          concurrency: 'unbounded',
+        })
+      }),
+    )
   })
   // oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers tests rather than performing setup.
   tester.run('no-bigint-literals', noBigintLiterals, bigintTests)
