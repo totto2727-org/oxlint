@@ -55,6 +55,7 @@ const localRuleNames = new Set([
   'no-empty-object',
   'no-raw-crypto',
   'require-disable-next-line',
+  'require-effect-vitest',
 ])
 const importedArticles = ruleArticles.filter(({ name }) => !localRuleNames.has(name))
 const maintainedRuleNames = [...externalEffectRuleNames, ...localRuleNames]

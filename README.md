@@ -23,6 +23,7 @@ Represent an absent value explicitly instead of using an empty object as a place
 `rules/no-local-export-list` requires named exports at their declarations, such as `export const value`, instead of a separate `export { value }`.
 Use `export { value } from './source.ts'` to re-export from another module. Empty `export {}` module markers are allowed.
 Tests use the same general rules as application files, plus Vitest rules for `*.test.ts` and `*.test.tsx`.
+`rules/require-effect-vitest` reports imports and re-exports from `vitest` or `vite-plus/test` in any file. Import Vitest testing APIs from `@effect/vitest` instead.
 Use Vitest's `test` instead of `it`, including inside `describe`.
 ESM modules may use top-level `await` without a lint suppression.
 

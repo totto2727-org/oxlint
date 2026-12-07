@@ -10,6 +10,7 @@ export const presetRuleNames = [
   'no-string-style',
   'require-disable-next-line',
   'require-disable-reason',
+  'require-effect-vitest',
   'require-import-extension',
   'force-array-empty',
   'force-iterable-empty',

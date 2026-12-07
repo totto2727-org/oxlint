@@ -100,6 +100,7 @@ describe('standard rule policy', () => {
     'rules/no-readonly',
     'rules/require-disable-next-line',
     'rules/require-disable-reason',
+    'rules/require-effect-vitest',
     'rules/require-tagged-data',
   ])('enables %s', (rule) => {
     expect(productionRules[rule]).toBe('error')
