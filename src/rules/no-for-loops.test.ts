@@ -2,7 +2,6 @@ import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
 import { noForLoops } from './no-for-loops.ts'
 
-// oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers cases synchronously during test collection.
 runRuleTest('no-for-loops', noForLoops, {
   invalid: [
     { code: 'for (let i = 0; i < values.length; i++) visit(values[i])', errors: [{ message: /Array combinators/u }] },

@@ -5,7 +5,6 @@ import { noEffectProvide as rule } from './no-effect-provide.ts'
 const guidance =
   /requirements in leaf code.*composition roots and test harnesses legitimately provide dependencies.*each call there needs its own reasoned/u
 
-// oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers cases synchronously during test collection.
 runRuleTest('no-effect-provide', rule, {
   invalid: [
     {

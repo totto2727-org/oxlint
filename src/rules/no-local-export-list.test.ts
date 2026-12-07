@@ -2,7 +2,6 @@ import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
 import { noLocalExportList } from './no-local-export-list.ts'
 
-// oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers cases synchronously during test collection.
 runRuleTest('no-local-export-list', noLocalExportList, {
   invalid: [
     { code: 'const value = 1; export { value }', errors: [{ message: /at their declarations/u }] },
