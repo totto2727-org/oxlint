@@ -50,6 +50,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [prefer-schema-format-validation](references/prefer-schema-format-validation.md)
 - [require-disable-next-line](references/require-disable-next-line.md)
 - [require-disable-reason](references/require-disable-reason.md)
+- [require-effect-vitest](references/require-effect-vitest.md)
 - [require-import-extension](references/require-import-extension.md)
 - [require-tagged-data](references/require-tagged-data.md)
 - [require-tagged-error](references/require-tagged-error.md)

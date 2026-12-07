@@ -34,6 +34,7 @@ import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
 import { requireDisableNextLine } from './rules/require-disable-next-line.ts'
 import { requireDisableReason } from './rules/require-disable-reason.ts'
+import { requireEffectVitest } from './rules/require-effect-vitest.ts'
 import { requireImportExtension } from './rules/require-import-extension.ts'
 import { requireTaggedData } from './rules/require-tagged-data.ts'
 import { requireTaggedError } from './rules/require-tagged-error.ts'
@@ -86,6 +87,7 @@ const plugin = {
     'prefer-schema-format-validation': preferSchemaFormatValidation,
     'require-disable-next-line': requireDisableNextLine,
     'require-disable-reason': requireDisableReason,
+    'require-effect-vitest': requireEffectVitest,
     'require-import-extension': requireImportExtension,
     'require-tagged-data': requireTaggedData,
     'require-tagged-error': requireTaggedError,
