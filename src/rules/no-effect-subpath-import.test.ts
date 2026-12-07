@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test } from '@effect/vitest'
 
 import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
@@ -75,6 +75,26 @@ runRuleTest('no-effect-subpath-import', rule, {
       code: "import { HttpClient } from 'effect/unstable/HttpClient'",
       errors: [{ message: 'Import from `effect` instead of `effect/unstable/HttpClient`.' }],
     },
+    {
+      code: "import { renderToHtml } from 'effect/ui/html/HtmlServer'",
+      errors: [{ message: 'Import from `effect/ui/html` instead of `effect/ui/html/HtmlServer`.' }],
+      name: 'selects the HTML category instead of its individual modules',
+    },
+    {
+      code: "import { click } from 'effect/ui/html/testing/HtmlPlay'",
+      errors: [{ message: 'Import from `effect/ui/html/testing` instead of `effect/ui/html/testing/HtmlPlay`.' }],
+      name: 'selects the closest category for nested test modules',
+    },
+    {
+      code: "import { module } from 'effect/ui/html/internal/module'",
+      errors: [{ message: 'Import from `effect/ui/html` instead of `effect/ui/html/internal/module`.' }],
+      name: 'does not allow arbitrary modules in the UI tree',
+    },
+    {
+      code: "import { plugin } from 'effect/ui/html/HtmlServerViteExtra'",
+      errors: [{ message: 'Import from `effect/ui/html` instead of `effect/ui/html/HtmlServerViteExtra`.' }],
+      name: 'requires an exact standalone entry path',
+    },
   ],
   valid: [
     { code: "import { Schema } from 'effect'", name: 'effect root import is allowed' },
@@ -90,5 +110,12 @@ runRuleTest('no-effect-subpath-import', rule, {
       name: 'effect/unstable/<pkg> namespace import is allowed',
     },
     { code: "import { foo } from 'unrelated/deep/path'", name: 'unrelated package subpath is allowed' },
+    { code: "import { HtmlServer } from 'effect/ui/html'", name: 'HTML host category' },
+    { code: "import { HtmlPlay } from 'effect/ui/html/testing'", name: 'HTML testing category' },
+    { code: "import { TestHost } from 'effect/ui/testing'", name: 'host-neutral UI testing category' },
+    { code: "import { Button } from 'effect/ui/kit'", name: 'UI Kit category' },
+    { code: "import { layerHttp } from 'effect/ui/html/HtmlServerHttp'", name: 'standalone HTTP host adapter' },
+    { code: "import { plugin } from 'effect/ui/html/HtmlServerVite'", name: 'standalone HTML Vite plugin' },
+    { code: "import { markdown } from 'effect/ui/html/MarkdownVite'", name: 'standalone Markdown Vite plugin' },
   ],
 })

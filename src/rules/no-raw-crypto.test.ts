@@ -2,7 +2,6 @@ import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
 import { noRawCrypto } from './no-raw-crypto.ts'
 
-// oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers Vitest cases during collection, before hooks run.
 runRuleTest('no-raw-crypto', noRawCrypto, {
   invalid: [
     {

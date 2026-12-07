@@ -18,6 +18,8 @@ Use collection combinators, `Effect.forEach`, or `Stream.runForEach` when they e
 The shared presets require a reasoned `oxlint-disable-next-line` for inline exceptions and enable the rule that reports ESLint aliases.
 Oxlint can hide these diagnostics when an Oxlint or ESLint directive disables all rules or the reporting rule on the diagnostic line.
 If a loop is necessary, add `oxlint-disable-next-line rules/no-for-loops -- <reason>` above it.
+The shared presets report empty object literals with [`rules/no-empty-object`](skills/oxlint/references/no-empty-object.md).
+Represent an absent value explicitly instead of using an empty object as a placeholder.
 `rules/no-local-export-list` requires named exports at their declarations, such as `export const value`, instead of a separate `export { value }`.
 Use `export { value } from './source.ts'` to re-export from another module. Empty `export {}` module markers are allowed.
 Tests use the same general rules as application files, plus Vitest rules for `*.test.ts` and `*.test.tsx`.
@@ -74,9 +76,9 @@ When native and custom rules conflict or report the same issue, the preset favor
 The default package export is the plugin.
 All plugin rule IDs use the `rules/` prefix.
 The `/preset` and `/preset/application` exports use the same application settings.
-The `/preset/library` export changes only the tracing policy.
+The `/preset/library` export changes the tracing policy.
 In a workspace with both kinds of code, extend `/preset` and set `['error', 'library']` on `rules/effect-tracing` for library files in `overrides`.
-The named export `presetRuleNames` lists enabled custom rules.
+The named export `presetRuleNames` lists the custom rules enabled in the shared presets.
 The `compatibilityRuleNames` export is empty.
 
 See [the preset source](https://github.com/totto2727-org/oxlint/blob/main/src/preset.ts) for conflict resolutions and their reasons.
@@ -153,6 +155,8 @@ Set the rule's `checkPatterns` option to match specific package paths if those p
 Use `import { Effect, Schema } from 'effect'` and `import { HttpClient } from 'effect/http'` instead of namespace imports or individual module subpaths.
 The rule treats a single segment that does not start with an uppercase letter as a category without checking the installed package's export map.
 This convention also applies to legacy `effect/unstable/<category>` paths. The documented Schema JIT side-effect entry remains allowed.
+Use the public nested UI entries in Effect 4.2 for rendering, Kit components and testing: `effect/ui/html`, `effect/ui/kit`, `effect/ui/html/testing` and `effect/ui/testing`.
+The standalone `effect/ui/html/HtmlServerHttp`, `effect/ui/html/HtmlServerVite` and `effect/ui/html/MarkdownVite` entries are also allowed. Effect keeps these integrations separate from the browser category.
 
 `no-raw-crypto` reports references to the global Web Crypto object, including access through `globalThis`, `global`, `self` and `window`.
 It reports these references inside `Effect.tryPromise` callbacks as well.
@@ -167,6 +171,10 @@ For secure random bytes and UUIDs, use `SecureRandom.SecureRandom` and provide `
 See the [Digest service](https://github.com/Effect-TS/effect/blob/effect%404.1.5/packages/effect/src/crypto/Digest.ts) and [SecureRandom service](https://github.com/Effect-TS/effect/blob/effect%404.1.5/packages/effect/src/crypto/SecureRandom.ts) in Effect 4.1.5.
 
 ### Effect errors and validation
+
+`no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.
+True composition roots and test harnesses legitimately supply dependencies. Put each provision call on its own line, with an `oxlint-disable-next-line rules/no-effect-provide -- <reason>` immediately above it. Explain why that call belongs at the boundary and what it supplies. No filename or location is exempt.
+Creating `Context` values or combining independent layers with `Layer.merge` or `Layer.mergeAll` does not supply a dependency and needs no exception. See [the rule reference](skills/oxlint/references/no-effect-provide.md).
 
 `require-tagged-error` reports direct construction and subclassing of native errors and untagged `Data.Error`.
 Use `Data.TaggedError` or `Schema.TaggedError` for application errors whether or not they have a `cause`.

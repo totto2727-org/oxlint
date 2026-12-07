@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test } from '@effect/vitest'
 
 import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
@@ -20,7 +20,7 @@ describe('string style attribute detection', () => {
       hasStringStyleValue({
         name: { name: 'style', type: 'JSXIdentifier' },
         type: 'JSXAttribute',
-        value: { expression: {}, type: 'JSXExpressionContainer' },
+        value: { expression: { properties: [], type: 'ObjectExpression' }, type: 'JSXExpressionContainer' },
       }),
     ).toBe(false)
   })

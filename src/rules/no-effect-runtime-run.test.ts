@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vite-plus/test'
+import { describe, expect, test } from '@effect/vitest'
 
 import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
@@ -38,5 +38,11 @@ runRuleTest('no-effect-runtime-run', rule, {
     { code: 'NodeRuntime.runMain(program)', errors: 1, name: 'NodeRuntime.runMain is reported' },
     { code: 'runtime.runSync(handler)', errors: 1, name: 'runtime.runSync is reported by method name' },
   ],
-  valid: [{ code: 'program.pipe(Effect.provide(layer))', name: 'Effect composition is allowed' }],
+  valid: [
+    {
+      code: `import { Effect } from 'effect'
+program.pipe(Effect.provide(layer))`,
+      name: 'dependency provision is not runtime execution',
+    },
+  ],
 })

@@ -1,6 +1,6 @@
+import { describe, expect, test } from '@effect/vitest'
 import { Array, Predicate } from 'effect'
 import type { OxlintConfig } from 'oxlint'
-import { describe, expect, test } from 'vite-plus/test'
 
 import applicationPreset from './application.ts'
 import libraryPreset from './library.ts'
@@ -10,7 +10,7 @@ import preset from './preset.ts'
 const checkedPreset: OxlintConfig = preset
 const vitest = checkedPreset.overrides?.[0]
 const vitestRules = vitest?.rules
-const productionRules = checkedPreset.rules ?? {}
+const productionRules: NonNullable<OxlintConfig['rules']> = preset.rules
 
 const getStandaloneExpect = (): { functions: unknown; severity: unknown } => {
   const setting = vitestRules?.['vitest/no-standalone-expect']
@@ -86,6 +86,7 @@ describe('standard rule policy', () => {
     'eslint/preserve-caught-error',
     'rules/no-direct-tag-access',
     'rules/no-effect-import-as',
+    'rules/no-effect-provide',
     'rules/no-effect-runtime-run',
     'rules/no-effect-subpath-import',
     'rules/no-fetch',
@@ -162,6 +163,20 @@ describe('standard rule options', () => {
     expect(productionRules['import/unambiguous']).toBeUndefined()
   })
 
+  test('limits framework default exports to conventional configuration names', () => {
+    expect(preset.overrides.filter((override) => 'import/no-default-export' in override.rules)).toStrictEqual([
+      {
+        files: [
+          '**/vite.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/*.vite.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/playwright.config.{js,mjs,cjs,ts,mts,cts}',
+          '**/alchemy.run.{js,mjs,cjs,ts,mts,cts}',
+        ],
+        rules: { 'import/no-default-export': 'off' },
+      },
+    ])
+  })
+
   test('allows magic numbers only in test files', () => {
     expect(productionRules['no-magic-numbers']).toStrictEqual([
       'error',
@@ -173,9 +188,10 @@ describe('standard rule options', () => {
   test('uses application mode for the standard preset', () => {
     expect(preset).toStrictEqual(applicationPreset)
     expect(productionRules['rules/effect-tracing']).toStrictEqual(['error', 'application'])
+    expect(productionRules['rules/no-empty-object']).toBe('error')
   })
 
-  test('changes only the tracing policy in library mode', () => {
+  test('changes only tracing in library mode', () => {
     expect(libraryPreset).toStrictEqual({
       ...preset,
       rules: { ...productionRules, 'rules/effect-tracing': ['error', 'library'] },

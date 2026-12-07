@@ -1,6 +1,3 @@
-// oxlint-disable-next-line rules/no-node-imports -- Oxlint needs a native absolute filesystem path to load the installed plugin during config evaluation.
-import { fileURLToPath } from 'node:url'
-
 import type { OxlintConfig } from 'oxlint'
 
 import { presetRuleNames } from './rule-names.ts'
@@ -46,7 +43,7 @@ const sharedConfig = {
     style: 'error',
     suspicious: 'error',
   },
-  jsPlugins: [fileURLToPath(new URL('plugin.js', import.meta.url))],
+  jsPlugins: [`${import.meta.dirname}/plugin.js`],
   options: { typeAware: true },
   overrides: [
     {
@@ -82,6 +79,16 @@ const sharedConfig = {
       // A top-level import or export would turn an ambient module declaration into an augmentation.
       files: ['**/*.d.ts'],
       rules: { 'import/unambiguous': 'off' },
+    },
+    {
+      // Vite, Playwright and Alchemy load their configuration as a default export.
+      files: [
+        '**/vite.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/*.vite.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/playwright.config.{js,mjs,cjs,ts,mts,cts}',
+        '**/alchemy.run.{js,mjs,cjs,ts,mts,cts}',
+      ],
+      rules: { 'import/no-default-export': 'off' },
     },
   ],
   plugins,

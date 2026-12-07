@@ -2,7 +2,6 @@ import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
 
 import { requireDisableNextLine as rule } from './require-disable-next-line.ts'
 
-// oxlint-disable-next-line rules/require-vitest-hooks -- RuleTester registers cases synchronously during test collection.
 runRuleTest('require-disable-next-line', rule, {
   invalid: [
     { code: '/* oxlint-disable -- all rules */\ndebugger', errors: 1 },

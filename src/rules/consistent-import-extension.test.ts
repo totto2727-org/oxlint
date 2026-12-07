@@ -35,6 +35,7 @@ runRuleTest('consistent-import-extension', rule, {
     { code: "export { foo } from '../foo.js?raw#part'", errors: 1, output: "export { foo } from '../foo.ts?raw#part'" },
     { code: "export * from '#@/foo.jsx#part?raw'", errors: 1, output: "export * from '#@/foo.tsx#part?raw'" },
     { code: 'import("./foo.js?raw")', errors: 1, output: 'import("./foo.ts?raw")' },
+    // oxlint-disable-next-line rules/no-empty-object -- Verify that an empty rule option object falls back to the default mode.
     { code: "import './foo.js'", errors: 1, options: [{}], output: "import './foo.ts'" },
     { code: "import './foo.jsx'", errors: 1, options: [{ mode: 'ts' }], output: "import './foo.tsx'" },
     ...['jsx', 'ts', 'tsx'].map((extension) => ({

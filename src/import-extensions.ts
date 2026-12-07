@@ -107,9 +107,13 @@ export const createImportExtensionListeners = (
     if (Predicate.isNullish(fixed)) {
       return
     }
+    if (fixed === source['value']) {
+      context.report({ message, node: source })
+      return
+    }
     const quote = source['raw'][0] ?? '"'
     context.report({
-      ...(fixed === source['value'] ? {} : { fix: (fixer) => fixer.replaceText(source, quoteLiteral(fixed, quote)) }),
+      fix: (fixer) => fixer.replaceText(source, quoteLiteral(fixed, quote)),
       message,
       node: source,
     })
