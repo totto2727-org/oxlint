@@ -33,6 +33,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-instanceof-error](references/no-instanceof-error.md)
 - [no-js-date](references/no-js-date.md)
 - [no-jsx-script-tag](references/no-jsx-script-tag.md)
+- [no-layer-merge](references/no-layer-merge.md)
 - [no-let](references/no-let.md)
 - [no-local-export-list](references/no-local-export-list.md)
 - [no-node-imports](references/no-node-imports.md)

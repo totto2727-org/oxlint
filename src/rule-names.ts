@@ -21,6 +21,7 @@ export const presetRuleNames = [
   'no-effect-runtime-run',
   'no-effect-subpath-import',
   'no-empty-object',
+  'no-layer-merge',
   'no-bigint-literals',
   'no-direct-tag-access',
   'no-opaque-instance-fields',

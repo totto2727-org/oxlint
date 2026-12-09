@@ -93,6 +93,7 @@ describe('standard rule policy', () => {
     'rules/no-for-loops',
     'rules/no-import-from-barrel-package',
     'rules/no-jsx-script-tag',
+    'rules/no-layer-merge',
     'rules/no-let',
     'rules/no-local-export-list',
     'rules/no-node-imports',

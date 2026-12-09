@@ -53,6 +53,7 @@ const localRuleNames = new Set([
   'effect-tracing',
   'no-effect-provide',
   'no-empty-object',
+  'no-layer-merge',
   'no-raw-crypto',
   'require-disable-next-line',
   'require-effect-vitest',
