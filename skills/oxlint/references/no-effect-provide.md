@@ -17,7 +17,7 @@ The rule recognizes static Effect module imports, including renamed imports, sta
 | `HttpRouter`                  | `provideRequest`                                                                                        |
 | `Workflow`                    | `provideScope`                                                                                          |
 
-Creating or merging `Context` values and assembling independent layers with `Layer.merge` or `Layer.mergeAll` are allowed. They do not apply dependencies to a consumer. Unrelated `provide` functions are also allowed.
+Creating or merging `Context` values is allowed because it does not apply dependencies to a consumer. Unrelated `provide` functions are also allowed. Combining layers with `Layer.merge` or `Layer.mergeAll` is separately disallowed by [`rules/no-layer-merge`](no-layer-merge.md); chain `Layer.provideMerge` one layer at a time at the composition root with a reasoned `rules/no-effect-provide` suppression per call.
 
 ## How to fix
 

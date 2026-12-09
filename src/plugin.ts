@@ -18,6 +18,7 @@ import { noIndexFilename } from './rules/no-index-filename.ts'
 import { noInstanceofError } from './rules/no-instanceof-error.ts'
 import { noJsDate } from './rules/no-js-date.ts'
 import { noJsxScriptTag } from './rules/no-jsx-script-tag.ts'
+import { noLayerMerge } from './rules/no-layer-merge.ts'
 import { noLet } from './rules/no-let.ts'
 import { noLocalExportList } from './rules/no-local-export-list.ts'
 import { noNodeImports } from './rules/no-node-imports.ts'
@@ -27,8 +28,8 @@ import { noReadonly } from './rules/no-readonly.ts'
 import { noRedundantAlias } from './rules/no-redundant-alias.ts'
 import { noStringStyle } from './rules/no-string-style.ts'
 import { noSyncDecode } from './rules/no-sync-decode.ts'
-import { noTypePredicate } from './rules/no-type-predicate.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
+import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
@@ -70,6 +71,7 @@ const plugin = {
     'no-instanceof-error': noInstanceofError,
     'no-js-date': noJsDate,
     'no-jsx-script-tag': noJsxScriptTag,
+    'no-layer-merge': noLayerMerge,
     'no-let': noLet,
     'no-local-export-list': noLocalExportList,
     'no-node-imports': noNodeImports,
