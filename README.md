@@ -171,6 +171,11 @@ Provide `Digest.layerWebCrypto` where you configure the services.
 For secure random bytes and UUIDs, use `SecureRandom.SecureRandom` and provide `SecureRandom.layerWebCrypto`.
 See the [Digest service](https://github.com/Effect-TS/effect/blob/effect%404.1.5/packages/effect/src/crypto/Digest.ts) and [SecureRandom service](https://github.com/Effect-TS/effect/blob/effect%404.1.5/packages/effect/src/crypto/SecureRandom.ts) in Effect 4.1.5.
 
+`no-reflect` reports references to the global `Reflect` object, including method calls, computed access, destructuring, aliasing and access through `globalThis`, `global`, `self` and `window`.
+Local bindings and type-only references are allowed.
+Use explicit types, Effect `Schema`, `Record` or `Cloudflare.InferEnv` instead of bypassing TypeScript checks with `Reflect.*`.
+If low-level reflection (such as a `Proxy` trap) is genuinely required, add `oxlint-disable-next-line rules/no-reflect -- <reason>` immediately above the reference. See [the rule reference](skills/oxlint/references/no-reflect.md).
+
 ### Effect errors and validation
 
 `no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.
