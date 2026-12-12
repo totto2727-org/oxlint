@@ -99,6 +99,7 @@ describe('standard rule policy', () => {
     'rules/no-node-imports',
     'rules/no-raw-crypto',
     'rules/no-readonly',
+    'rules/no-reflect',
     'rules/require-disable-next-line',
     'rules/require-disable-reason',
     'rules/require-effect-vitest',

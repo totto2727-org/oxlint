@@ -26,9 +26,10 @@ import { noOptionalErrorCause } from './rules/no-optional-error-cause.ts'
 import { noRawCrypto } from './rules/no-raw-crypto.ts'
 import { noReadonly } from './rules/no-readonly.ts'
 import { noRedundantAlias } from './rules/no-redundant-alias.ts'
+import { noReflect } from './rules/no-reflect.ts'
 import { noStringStyle } from './rules/no-string-style.ts'
-import { noSyncDecode } from './rules/no-sync-decode.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
+import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
@@ -80,6 +81,7 @@ const plugin = {
     'no-raw-crypto': noRawCrypto,
     'no-readonly': noReadonly,
     'no-redundant-alias': noRedundantAlias,
+    'no-reflect': noReflect,
     'no-string-style': noStringStyle,
     'no-sync-decode': noSyncDecode,
     'no-type-predicate': noTypePredicate,
