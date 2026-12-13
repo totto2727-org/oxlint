@@ -42,6 +42,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-raw-crypto](references/no-raw-crypto.md)
 - [no-readonly](references/no-readonly.md)
 - [no-redundant-alias](references/no-redundant-alias.md)
+- [no-reflect](references/no-reflect.md)
 - [no-string-style](references/no-string-style.md)
 - [no-sync-decode](references/no-sync-decode.md)
 - [no-type-predicate](references/no-type-predicate.md)

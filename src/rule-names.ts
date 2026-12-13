@@ -36,6 +36,7 @@ export const presetRuleNames = [
   'no-optional-error-cause',
   'no-raw-crypto',
   'no-readonly',
+  'no-reflect',
   'no-sync-decode',
   'no-type-predicate',
   'prefer-is-nullish',
