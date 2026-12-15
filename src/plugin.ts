@@ -31,6 +31,7 @@ import { noStringStyle } from './rules/no-string-style.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
 import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
+import { noWebHttp } from './rules/no-web-http.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
@@ -86,6 +87,7 @@ const plugin = {
     'no-sync-decode': noSyncDecode,
     'no-type-predicate': noTypePredicate,
     'no-unused-internal': noUnusedInternal,
+    'no-web-http': noWebHttp,
     'prefer-is-nullish': preferIsNullish,
     'prefer-non-unknown-decode': preferNonUnknownDecode,
     'prefer-schema-format-validation': preferSchemaFormatValidation,

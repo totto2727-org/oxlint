@@ -176,6 +176,11 @@ Local bindings and type-only references are allowed.
 Use explicit types, Effect `Schema`, `Record` or `Cloudflare.InferEnv` instead of bypassing TypeScript checks with `Reflect.*`.
 If low-level reflection (such as a `Proxy` trap) is genuinely required, add `oxlint-disable-next-line rules/no-reflect -- <reason>` immediately above the reference. See [the rule reference](skills/oxlint/references/no-reflect.md).
 
+`no-web-http` reports runtime references to the Web standard `Request`, `Response` and `Headers` globals, including constructors, static factories (`Response.json`, `Response.redirect`, `Response.error`), `instanceof` checks, destructuring, aliasing and access through `globalThis`, `global`, `self` and `window`.
+Local bindings (such as `import { Headers } from 'effect/http'`) and type-only references (`fetch(request: Request): Promise<Response>`) are allowed.
+Use Effect HTTP (`effect/http`: `HttpServerRequest`, `HttpServerResponse`, `HttpClientRequest`, `HttpClientResponse`, `Headers`, `FetchHttpClient`) instead.
+If an external runtime boundary requires a Web primitive, add `oxlint-disable-next-line rules/no-web-http -- <reason>` immediately above the reference. See [the rule reference](skills/oxlint/references/no-web-http.md).
+
 ### Effect errors and validation
 
 `no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.

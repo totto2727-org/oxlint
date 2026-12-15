@@ -39,6 +39,7 @@ export const presetRuleNames = [
   'no-reflect',
   'no-sync-decode',
   'no-type-predicate',
+  'no-web-http',
   'prefer-is-nullish',
   'prefer-non-unknown-decode',
   'prefer-schema-format-validation',

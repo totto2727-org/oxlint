@@ -47,6 +47,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-sync-decode](references/no-sync-decode.md)
 - [no-type-predicate](references/no-type-predicate.md)
 - [no-unused-internal](references/no-unused-internal.md)
+- [no-web-http](references/no-web-http.md)
 - [prefer-is-nullish](references/prefer-is-nullish.md)
 - [prefer-non-unknown-decode](references/prefer-non-unknown-decode.md)
 - [prefer-schema-format-validation](references/prefer-schema-format-validation.md)
