@@ -2,11 +2,16 @@ import type { ESTree, Rule, SourceCode } from '@oxlint/plugins'
 import { Array, Predicate } from 'effect'
 
 import { fieldName, unwrapExpression } from '#src/effect-method.ts'
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
 
 const GLOBAL_RECEIVERS = new Set(['globalThis', 'global', 'self', 'window'])
 const PROMISE_SETTLERS = new Set(['resolve', 'reject'])
-const GUIDANCE_MESSAGE =
-  'Avoid `await Promise.resolve(...)` and `await Promise.reject(...)`. Do not add a dummy `await` to satisfy `require-await`; remove the unnecessary `async` modifier or redesign the function. If an external runtime boundary genuinely requires an async function, add a reasoned `oxlint-disable-next-line rules/no-await-promise-resolve -- <reason>`.'
+const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative: '`Effect.succeed` / `Effect.fail` (or synchronous functions without `async`)',
+  banned: '`await Promise.resolve(...)` and `await Promise.reject(...)`',
+  detail:
+    'Do not add a dummy `await` to satisfy `require-await`; remove the unnecessary `async` modifier or return a direct value.',
+})
 
 const staticPropertyName = (key: ESTree.Node, computed: boolean): string | undefined => {
   if (computed && key.type === 'TemplateLiteral' && Array.isArrayEmpty(key.expressions)) {

@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
 
-import { isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, isReportable } from '#src/helpers.ts'
 
 const FORBIDDEN_DATE_STATIC_METHODS: ReadonlySet<string> = new Set(['now', 'parse', 'UTC'])
 
@@ -34,7 +34,10 @@ export const noJsDate: Rule = {
         const method = getForbiddenDateStaticMethod(node)
         if (Predicate.isNotNullish(method)) {
           context.report({
-            message: `Use Effect \`DateTime\` / \`Duration\` instead of \`Date.${method}()\`. Native \`Date\` is allowed only at external-API boundaries.`,
+            message: buildEffectAlternativeMessage({
+              alternative: '`DateTime` / `Duration`',
+              banned: `\`Date.${method}()\``,
+            }),
             node,
           })
         }
@@ -45,8 +48,10 @@ export const noJsDate: Rule = {
         }
         if (Predicate.isObject(node) && isDateIdentifier(node['callee'])) {
           context.report({
-            message:
-              'Use Effect `DateTime` / `Duration` instead of `new Date()`. Native `Date` is allowed only at external-API boundaries.',
+            message: buildEffectAlternativeMessage({
+              alternative: '`DateTime` / `Duration`',
+              banned: '`new Date()`',
+            }),
             node,
           })
         }

@@ -2,6 +2,12 @@ import type { ESTree, Rule, SourceCode } from '@oxlint/plugins'
 import { Array, Predicate } from 'effect'
 
 import { findBinding, isEffectMethod } from '#src/effect-method.ts'
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
+
+const TAGGED_ERROR_MESSAGE = buildEffectAlternativeMessage({
+  alternative: '`Data.TaggedError` or `Schema.TaggedError`',
+  banned: 'native or untagged error constructors',
+})
 
 const nativeErrors = new Set([
   'AggregateError',
@@ -44,8 +50,7 @@ export const requireTaggedError: Rule = {
         isEffectMethod(context.sourceCode, expression, { module: 'Data', name: 'Error' })
       ) {
         context.report({
-          message:
-            'Define application errors with Data.TaggedError or Schema.TaggedError instead of an untagged error constructor.',
+          message: TAGGED_ERROR_MESSAGE,
           node: expression,
         })
       }

@@ -1,36 +1,36 @@
 # rules/require-tagged-error
 
-Define domain errors with tagged error constructors.
+## What it does
 
-## Purpose and behavior
+Reports constructing, calling, or subclassing native JavaScript error constructors (`Error`, `TypeError`, `RangeError`, `SyntaxError`, `ReferenceError`, `EvalError`, `URIError`, `AggregateError`, `SuppressedError`, including via `globalThis` / `window` / `self` / `global`) or untagged `Data.Error`. Enabled as an error in both `application` and `library` presets. No options.
 
-Reports calls to, construction of, and subclassing of built-in errors and recognized Effect `Data.Error` imports. It does not report shadowed built-in names or ambient class declarations. Use `Data.TaggedError` or `Schema.TaggedErrorClass`.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/require-tagged-error": "error"`.
+```ts
+import { Data } from 'effect'
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-throw new Error('Invalid input')
+throw new Error('Request failed')
+class CustomError extends TypeError {}
+class UntaggedError extends Data.Error<{ message: string }> {}
 ```
 
-## Valid example
+### Correct
 
-```tsx
-class InvalidInput extends Data.TaggedError('InvalidInput')<{ message: string }> {}
-Effect.fail(new InvalidInput({ message: 'Invalid input' }))
+```ts
+import { Data, Schema } from 'effect'
+
+class RequestFailed extends Data.TaggedError('RequestFailed')<{
+  url: string
+  cause: unknown
+}> {}
+
+class ValidationFailed extends Schema.TaggedErrorClass<ValidationFailed>()('ValidationFailed', {
+  field: Schema.String,
+}) {}
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/require-tagged-error -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[require-tagged-error.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/require-tagged-error.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/require-tagged-error.test.ts)
+Effect provides `Data.TaggedError` and `Schema.TaggedError`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/require-tagged-error -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

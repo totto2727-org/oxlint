@@ -1,5 +1,12 @@
 import type { ESTree, Rule } from '@oxlint/plugins'
 
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
+
+const SCHEMA_FORMAT_MESSAGE = buildEffectAlternativeMessage({
+  alternative: 'named `Schema` definitions (with length or range constraints)',
+  banned: 'inline `RegExp.prototype.test` input validation',
+})
+
 const rejectsInput = (statement: ESTree.Statement): boolean => {
   if (statement.type === 'BlockStatement') {
     return statement.body.some((item) => rejectsInput(item))
@@ -42,8 +49,7 @@ export const preferSchemaFormatValidation: Rule = {
         const test = regexTest(node.test)
         if (test && rejectsInput(node.consequent)) {
           context.report({
-            message:
-              'Declare this input format as a named Effect Schema. Keep related length or range constraints in the same schema.',
+            message: SCHEMA_FORMAT_MESSAGE,
             node: test,
           })
         }

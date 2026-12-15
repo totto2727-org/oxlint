@@ -1,35 +1,32 @@
 # rules/require-tagged-data
 
-Use Effect constructors to define tagged data.
+## What it does
 
-## Purpose and behavior
+Reports handwritten `_tag` properties in TypeScript types, interfaces, classes, and object literals. Enabled as an error in both `application` and `library` presets. No options.
 
-Reports hand-written `_tag` keys in objects, classes, and type members, including literal brackets. Use `Data.TaggedClass`, `Data.taggedEnum`, `Schema.TaggedClass`, or `Schema.TaggedStruct` to generate the tag.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/require-tagged-data": "error"`.
+```ts
+interface Pending {
+  _tag: 'Pending'
+  id: string
+}
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-type State = { _tag: 'Ready'; value: string }
+const state = { _tag: 'Pending' as const, id: '1' }
 ```
 
-## Valid example
+### Correct
 
-```tsx
-class Ready extends Data.TaggedClass('Ready')<{ value: string }> {}
+```ts
+import { Data, Schema } from 'effect'
+
+class Pending extends Data.TaggedClass('Pending')<{ id: string }> {}
+
+const Failed = Schema.TaggedStruct('Failed', { reason: Schema.String })
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/require-tagged-data -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[require-tagged-data.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/require-tagged-data.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/require-tagged-data.test.ts)
+Effect provides `Data.TaggedClass`, `Data.taggedEnum`, `Schema.TaggedClass`, `Schema.TaggedStruct`, and the tagged error APIs. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/require-tagged-data -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

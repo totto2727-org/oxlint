@@ -1,37 +1,31 @@
 # rules/force-iterable-empty
 
-Use Iterable.isEmpty rather than size-based emptiness checks.
+## What it does
 
-## Purpose and behavior
+Reports `Iterable.size(xs)` comparisons that test whether an iterable is empty or non-empty (`=== 0`, `!== 0`, `> 0`, `<= 0`, `< 1`, `>= 1`, in either operand order). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule checks Iterable.size calls compared with 0 or 1 using the [force-array-empty](force-array-empty.md) criteria. The rule ignores bracket calls, other namespaces and other thresholds. Use `!Iterable.isEmpty(xs)` for a non-empty check.
+Allows other size comparisons such as `Iterable.size(xs) === 2`.
 
-## Options
+## Examples
 
-No configurable options. Enable with `"rules/force-iterable-empty": "error"`.
+### Incorrect
 
-## Invalid example
+```ts
+import { Iterable } from 'effect'
 
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (Iterable.size(xs) === 0) {
-}
+if (Iterable.size(items) === 0) return
+if (Iterable.size(items) > 0) consume(items)
 ```
 
-## Valid example
+### Correct
 
-```tsx
-if (Iterable.isEmpty(xs)) {
-}
+```ts
+import { Iterable } from 'effect'
+
+if (Iterable.isEmpty(items)) return
+if (!Iterable.isEmpty(items)) consume(items)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/force-iterable-empty -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[force-iterable-empty.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-iterable-empty.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-iterable-empty.test.ts)
+Effect provides `Iterable.isEmpty()`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/force-iterable-empty -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

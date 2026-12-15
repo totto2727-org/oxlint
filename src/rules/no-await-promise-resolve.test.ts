@@ -6,7 +6,7 @@ runRuleTest('no-await-promise-resolve', noAwaitPromiseResolve, {
   invalid: [
     {
       code: 'const fn = async () => { await Promise.resolve() }',
-      errors: [{ message: /require-await.*async.*rules\/no-await-promise-resolve/u }],
+      errors: [{ message: /Effect provides .*require-await.*Never compromise.*Suppress this rule only/u }],
     },
     { code: 'const fn = async (value: number) => await Promise.resolve(value)', errors: 1, filename: 'app.ts' },
     { code: 'const fn = async () => { await Promise.reject() }', errors: 1 },

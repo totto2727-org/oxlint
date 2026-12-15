@@ -2,6 +2,7 @@ import type { Context, ESTree, Rule, SourceCode } from '@oxlint/plugins'
 import { Array, Predicate } from 'effect'
 
 import { fieldName, unwrapExpression } from '#src/effect-method.ts'
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
 
 const GLOBAL_RECEIVERS = new Set(['globalThis', 'global', 'self', 'window'])
 const WEB_HTTP_GLOBALS = new Set(['Request', 'Response', 'Headers'])
@@ -14,8 +15,11 @@ const TYPE_REFERENCE_PARENTS = new Set([
   'TSTypeQuery',
   'TSTypeReference',
 ])
-const GUIDANCE_MESSAGE =
-  'Avoid Web standard `Request`, `Response`, and `Headers` at runtime. Use Effect HTTP (`effect/http`: `HttpServerRequest`, `HttpServerResponse`, `HttpClientRequest`, `HttpClientResponse`, `Headers`, `FetchHttpClient`) instead. If an external runtime boundary (such as Cloudflare Gateway `next(Request)`) requires a Web primitive, add a reasoned `oxlint-disable-next-line rules/no-web-http -- <reason>`.'
+const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative:
+    '`effect/http` (`HttpServerRequest`, `HttpServerResponse`, `HttpClientRequest`, `HttpClientResponse`, `Headers`, `FetchHttpClient`)',
+  banned: 'Web standard `Request`, `Response`, and `Headers` at runtime',
+})
 
 const isWebHttpProperty = (key: ESTree.Node, computed: boolean): boolean => {
   if (computed && key.type === 'TemplateLiteral' && Array.isArrayEmpty(key.expressions)) {

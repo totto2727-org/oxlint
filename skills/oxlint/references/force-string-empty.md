@@ -1,38 +1,27 @@
 # rules/force-string-empty
 
-Use String.isEmpty and String.isNonEmpty for empty strings.
+## What it does
 
-## Purpose and behavior
+Reports direct equality comparisons with the empty string literal (`=== ''`, `!== ''`, `== ''`, `!= ''`, in either operand order). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports equality and inequality comparisons with an empty string on either side. The rule ignores non-empty string literals and numeric comparisons.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/force-string-empty": "error"`.
-
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (s === '') {
-}
+```ts
+if (name === '') return
+if (name !== '') greet(name)
 ```
 
-## Valid example
+### Correct
 
-```tsx
+```ts
 import { String } from 'effect'
-if (String.isEmpty(s)) {
-}
+
+if (String.isEmpty(name)) return
+if (String.isNonEmpty(name)) greet(name)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/force-string-empty -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[force-string-empty.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-string-empty.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-string-empty.test.ts)
+Effect provides `String.isEmpty()` and `String.isNonEmpty()`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/force-string-empty -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

@@ -1,13 +1,17 @@
 import type { Context, ESTree, Rule, Scope } from '@oxlint/plugins'
 import { Array, Predicate } from 'effect'
 
-import { hasProperty, isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, hasProperty, isReportable } from '#src/helpers.ts'
 
 const FETCH_GLOBALS: ReadonlySet<string> = new Set(['global', 'globalThis', 'self', 'window'])
-const FETCH_GUIDANCE_MESSAGE =
-  'Use Effect `HttpClient` (provide the `FetchHttpClient` layer) instead of the global `fetch`. Bypass only at external-library anti-corruption layers with a documented disable reason.'
-const FETCH_TYPE_QUERY_MESSAGE =
-  'Avoid `typeof fetch` and `typeof globalThis.fetch` type queries. Use Effect `Context.Service.Shape<typeof FetchHttpClient.Fetch>` or `HttpClient.HttpClient` instead. Bypass only at external-library anti-corruption layers with a documented disable reason.'
+const FETCH_GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative: '`HttpClient` (with the `FetchHttpClient` layer)',
+  banned: 'the global `fetch`',
+})
+const FETCH_TYPE_QUERY_MESSAGE = buildEffectAlternativeMessage({
+  alternative: '`Context.Service.Shape<typeof FetchHttpClient.Fetch>` or `HttpClient.HttpClient`',
+  banned: '`typeof fetch` and `typeof globalThis.fetch` type queries',
+})
 
 export const isFetchIdentifier = (node: unknown): boolean =>
   Predicate.isObject(node) && node['type'] === 'Identifier' && hasProperty(node, 'name') && node['name'] === 'fetch'

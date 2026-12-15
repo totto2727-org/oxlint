@@ -2,6 +2,7 @@ import type { Context, ESTree, Rule, SourceCode, Visitor } from '@oxlint/plugins
 import { Array } from 'effect'
 
 import { fieldName } from '#src/effect-method.ts'
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
 
 const GLOBAL_RECEIVERS = new Set(['globalThis', 'global', 'self', 'window'])
 const TYPE_REFERENCE_PARENTS = new Set([
@@ -13,8 +14,11 @@ const TYPE_REFERENCE_PARENTS = new Set([
   'TSTypeQuery',
   'TSTypeReference',
 ])
-const GUIDANCE_MESSAGE =
-  'Use services from `effect/crypto` for cryptography. For digests, use `Digest.Digest` with `Digest.layerWebCrypto`. For secure randomness, use `SecureRandom.SecureRandom` with `SecureRandom.layerWebCrypto`.'
+const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative:
+    '`effect/crypto` (`Digest.Digest` with `Digest.layerWebCrypto` for digests, `SecureRandom.SecureRandom` with `SecureRandom.layerWebCrypto` for secure randomness)',
+  banned: 'raw Web Crypto or Node.js `crypto` APIs',
+})
 
 const isCryptoProperty = (key: ESTree.Node, computed: boolean): boolean =>
   (!computed || key.type === 'Literal') && fieldName(key) === 'crypto'

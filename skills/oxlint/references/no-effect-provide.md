@@ -2,9 +2,9 @@
 
 ## What it does
 
-Reports calls to Effect APIs that supply a program's dependencies or override its environment. Both the application and library presets enable the rule as an error in production code, entrypoints and tests. It has no options or automatic location exemptions.
+Reports calls to Effect APIs that supply a program's dependencies or override its environment. Enabled as an error in both `application` and `library` presets across production code, entrypoints, and tests. No options or location exemptions.
 
-The rule recognizes static Effect module imports, including renamed imports, static members, and functions reached through local `const` aliases and object destructuring. It checks both direct and curried calls, including calls inside `pipe`.
+Recognizes static Effect module imports (including aliases), static members, local `const` aliases, object destructuring, and direct or curried calls inside `pipe`.
 
 | Module                        | Operations                                                                                              |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -17,25 +17,35 @@ The rule recognizes static Effect module imports, including renamed imports, sta
 | `HttpRouter`                  | `provideRequest`                                                                                        |
 | `Workflow`                    | `provideScope`                                                                                          |
 
-Creating or merging `Context` values is allowed because it does not apply dependencies to a consumer. Unrelated `provide` functions are also allowed. Combining layers with `Layer.merge` or `Layer.mergeAll` is separately disallowed by [`rules/no-layer-merge`](no-layer-merge.md); chain `Layer.provideMerge` one layer at a time at the composition root with a reasoned `rules/no-effect-provide` suppression per call.
+Allows creating or merging `Context` values and unrelated `provide` functions. Combining layers with `Layer.merge` / `Layer.mergeAll` is disallowed by [`rules/no-layer-merge`](no-layer-merge.md).
 
-## How to fix
+## Examples
 
-Let a leaf Effect, Stream or Layer declare its service requirements. Move provision up to the composition root instead of silently choosing implementations in leaf code. For example, expose `loadReport` with its `ReportStore` requirement instead of closing it over the production store in the module that defines it.
-
-## When to suppress
-
-A true composition root legitimately supplies production services. A test harness legitimately supplies fixtures or test services. In both cases, put each provision call on its own line and put a reasoned `oxlint-disable-next-line` comment immediately above the method or function name the rule highlights.
+### Incorrect
 
 ```ts
 import { Effect } from 'effect'
 
 import { loadReport, ProductionReportStore } from './report.ts'
 
+// Supplying dependencies inside leaf logic hides service requirements
+export const runReport = loadReport.pipe(Effect.provide(ProductionReportStore))
+```
+
+### Correct
+
+```ts
+import { Effect } from 'effect'
+
+import { loadReport, ProductionReportStore } from './report.ts'
+
+// Keep requirements visible in leaf modules; wire only at the composition root
 export const program = loadReport.pipe(
-  // oxlint-disable-next-line rules/no-effect-provide -- This entrypoint supplies the production report store to the application.
+  // oxlint-disable-next-line rules/no-effect-provide -- Composition root supplies the production report store.
   Effect.provide(ProductionReportStore),
 )
 ```
 
-In a test harness, state what the fixture replaces and why the test needs it. Do not disable this rule for the file or test directory.
+## When to suppress
+
+Suppress only at a true composition root or test harness. Put each provision call on its own line with a reasoned `oxlint-disable-next-line rules/no-effect-provide -- <reason>` immediately above it. Do not disable this rule for an entire file or directory.

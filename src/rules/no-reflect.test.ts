@@ -6,7 +6,11 @@ runRuleTest('no-reflect', noReflect, {
   invalid: [
     {
       code: "Reflect.get(target, 'value')",
-      errors: [{ message: /Schema.*Record.*Cloudflare\.InferEnv.*rules\/no-reflect/u }],
+      errors: [
+        {
+          message: /Effect provides .*Schema.*Record.*Cloudflare\.InferEnv.*Never compromise.*Suppress this rule only/u,
+        },
+      ],
     },
     { code: "Reflect.set(target, 'value', 1)", errors: 1 },
     { code: 'Reflect.apply(fn, target, args)', errors: 1 },

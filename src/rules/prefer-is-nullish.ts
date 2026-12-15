@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
 
-import { isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, isReportable } from '#src/helpers.ts'
 
 const NULLISH_PREDICATE_METHODS = new Set(['isNull', 'isNotNull', 'isUndefined', 'isNotUndefined'])
 
@@ -34,7 +34,10 @@ export const preferIsNullish: Rule = {
         }
         const recommended = method.startsWith('isNot') ? 'isNotNullish' : 'isNullish'
         context.report({
-          message: `Use Predicate.${recommended} to treat null and undefined uniformly. Only when distinguishing them is required, disable this rule with an oxlint-disable comment that includes the reason.`,
+          message: buildEffectAlternativeMessage({
+            alternative: `\`Predicate.${recommended}\` to treat \`null\` and \`undefined\` uniformly`,
+            banned: `\`Predicate.${method}\``,
+          }),
           node,
         })
       },
