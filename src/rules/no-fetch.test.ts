@@ -71,10 +71,46 @@ runRuleTest('no-fetch', rule, {
     { code: "globalThis.fetch('https://example.com')", errors: 1, name: 'globalThis.fetch is reported' },
     { code: "window.fetch('https://example.com')", errors: 1, name: 'window.fetch is reported' },
     { code: "self.fetch('https://example.com')", errors: 1, name: 'self.fetch is reported' },
+    { code: "global.fetch('https://example.com')", errors: 1, name: 'global.fetch is reported' },
+    {
+      code: 'type FetchFn = typeof globalThis.fetch',
+      errors: [{ message: /FetchHttpClient\.Fetch.*HttpClient/u }],
+      filename: 'app.ts',
+      name: 'typeof globalThis.fetch is reported',
+    },
+    { code: 'type FetchFn = typeof fetch', errors: 1, filename: 'app.ts', name: 'typeof fetch is reported' },
+    {
+      code: 'type FetchFn = typeof window.fetch',
+      errors: 1,
+      filename: 'app.ts',
+      name: 'typeof window.fetch is reported',
+    },
+    { code: 'type FetchFn = typeof self.fetch', errors: 1, filename: 'app.ts', name: 'typeof self.fetch is reported' },
+    {
+      code: 'type FetchFn = typeof global.fetch',
+      errors: 1,
+      filename: 'app.ts',
+      name: 'typeof global.fetch is reported',
+    },
   ],
   valid: [
     { code: "myClient.fetch('https://example.com')", name: 'non-global .fetch call is allowed' },
     { code: 'const f = fetch; f()', name: 'reference to fetch without call site is not reported' },
     { code: "httpClient.get('https://example.com')", name: 'arbitrary client call is allowed' },
+    {
+      code: 'const fetch = (url: string) => url; type LocalFetch = typeof fetch',
+      filename: 'app.ts',
+      name: 'typeof locally shadowed fetch is allowed',
+    },
+    {
+      code: 'function run(globalThis: { fetch: () => void }) { type LocalFetch = typeof globalThis.fetch; return globalThis }',
+      filename: 'app.ts',
+      name: 'typeof locally shadowed globalThis.fetch is allowed',
+    },
+    {
+      code: 'const client = { fetch: () => {} }; type ClientFetch = typeof client.fetch',
+      filename: 'app.ts',
+      name: 'typeof non-global client.fetch is allowed',
+    },
   ],
 })

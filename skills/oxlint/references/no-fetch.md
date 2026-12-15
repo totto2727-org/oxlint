@@ -4,7 +4,7 @@ Use Effect HttpClient instead of calling global fetch.
 
 ## Purpose and behavior
 
-The rule reports fetch(), globalThis.fetch(), window.fetch() and self.fetch(). The rule ignores other client.fetch calls and references without a call. Use HTTP services that preserve typed errors.
+The rule reports `fetch()`, `globalThis.fetch()`, `window.fetch()`, `self.fetch()`, and `global.fetch()`, as well as TypeScript `typeof` type queries against those globals (`typeof fetch`, `typeof globalThis.fetch`, `typeof window.fetch`, `typeof self.fetch`, `typeof global.fetch`). The rule ignores other `client.fetch` calls, references without a call, and `typeof` queries against locally shadowed bindings. Use Effect `HttpClient` or `Context.Service.Shape<typeof FetchHttpClient.Fetch>` instead.
 
 ## Options
 
