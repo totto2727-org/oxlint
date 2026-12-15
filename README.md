@@ -181,6 +181,11 @@ Local bindings (such as `import { Headers } from 'effect/http'`) and type-only r
 Use Effect HTTP (`effect/http`: `HttpServerRequest`, `HttpServerResponse`, `HttpClientRequest`, `HttpClientResponse`, `Headers`, `FetchHttpClient`) instead.
 If an external runtime boundary requires a Web primitive, add `oxlint-disable-next-line rules/no-web-http -- <reason>` immediately above the reference. See [the rule reference](skills/oxlint/references/no-web-http.md).
 
+`no-await-promise-resolve` reports `await Promise.resolve(...)` and `await Promise.reject(...)` expressions, including access through `globalThis`, `global`, `self` and `window`, computed literal property access, parentheses and TypeScript assertions.
+Local bindings that shadow `Promise` or a global receiver, other `Promise` methods (`Promise.all`, `Promise.race`, `Promise.allSettled`, `Promise.any`), ordinary `await` expressions and non-awaited `Promise.resolve(...)` or `Promise.reject(...)` calls are allowed.
+Do not add a dummy `await Promise.resolve()` or `await Promise.reject()` to satisfy `require-await`; remove the unnecessary `async` modifier or redesign the function instead.
+If an external runtime boundary genuinely requires an async function, add `oxlint-disable-next-line rules/no-await-promise-resolve -- <reason>` immediately above the `await` expression. See [the rule reference](skills/oxlint/references/no-await-promise-resolve.md).
+
 ### Effect errors and validation
 
 `no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.

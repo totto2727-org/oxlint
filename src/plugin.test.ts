@@ -84,6 +84,7 @@ describe('shared function style', () => {
 describe('standard rule policy', () => {
   test.each([
     'eslint/preserve-caught-error',
+    'rules/no-await-promise-resolve',
     'rules/no-direct-tag-access',
     'rules/no-effect-import-as',
     'rules/no-effect-provide',

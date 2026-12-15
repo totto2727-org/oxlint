@@ -51,6 +51,7 @@ const { externalEffectRuleNames } = (await import(pathToFileURL(path.join(docs, 
 const localRuleNames = new Set([
   'consistent-import-extension',
   'effect-tracing',
+  'no-await-promise-resolve',
   'no-effect-provide',
   'no-empty-object',
   'no-layer-merge',
