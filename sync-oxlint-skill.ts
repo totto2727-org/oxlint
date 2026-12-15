@@ -56,6 +56,7 @@ const localRuleNames = new Set([
   'no-layer-merge',
   'no-raw-crypto',
   'no-reflect',
+  'no-web-http',
   'require-disable-next-line',
   'require-effect-vitest',
 ])

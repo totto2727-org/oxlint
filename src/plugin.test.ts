@@ -100,6 +100,7 @@ describe('standard rule policy', () => {
     'rules/no-raw-crypto',
     'rules/no-readonly',
     'rules/no-reflect',
+    'rules/no-web-http',
     'rules/require-disable-next-line',
     'rules/require-disable-reason',
     'rules/require-effect-vitest',
