@@ -1,40 +1,36 @@
 # rules/no-js-date
 
-Use Effect DateTime and Duration instead of native Date operations.
+## What it does
 
-## Purpose and behavior
+Reports `new Date()` and `Date.now`, `Date.parse`, and `Date.UTC` member access (including uncalled references). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports new Date() and Date.now, Date.parse or Date.UTC member access, including references without calls. The rule allows the Date identifier and Date.prototype. If an external API requires native Date, give a suppression reason.
+Allows the `Date` identifier alone and `Date.prototype`.
 
-## Options
+## Examples
 
-No configurable options. Enable with `"rules/no-js-date": "error"`.
+### Incorrect
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-const d = new Date()
+```ts
+const now = new Date()
+const epochMs = Date.now()
+const parsed = Date.parse('2026-01-01T00:00:00Z')
+const utc = Date.UTC(2026, 0, 1)
 ```
 
-## Valid example
+### Correct
 
-```tsx
-import { DateTime, Effect } from 'effect'
+```ts
+import { DateTime, Duration, Effect } from 'effect'
 
 const renderDate = Effect.gen(function* () {
-  const date = yield* DateTime.now
-  return DateTime.formatIso(date)
+  const now = yield* DateTime.now
+  const later = DateTime.addDuration(now, Duration.minutes(5))
+  return DateTime.formatIso(later)
 })
+
+const parsed = DateTime.make('2026-01-01T00:00:00Z')
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/no-js-date -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[no-js-date.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-js-date.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-js-date.test.ts)
+Effect provides `DateTime` / `Duration`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/no-js-date -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

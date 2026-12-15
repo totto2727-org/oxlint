@@ -1,7 +1,34 @@
 # rules/no-opaque-instance-fields
 
-A class extending a recognized Effect `Schema.Opaque` cannot add instance fields, methods, or a constructor. Keep the opaque class empty when it only represents a validated value.
+## What it does
 
-Move an operation such as `value.format()` to a function that takes the opaque value. Use a static member only for class-level behavior. If the value needs more data, model that data in the schema rather than attaching fields to the class.
+Reports instance fields, instance methods, or constructors added to a class extending Effect `Schema.Opaque`. Keep the opaque class body empty (or use `static` members only).
+
+## Examples
+
+### Incorrect
+
+```ts
+import { Schema } from 'effect'
+
+class UserId extends Schema.Opaque<UserId>()(Schema.String) {
+  label = 'user'
+  format() {
+    return this.label
+  }
+}
+```
+
+### Correct
+
+```ts
+import { Schema } from 'effect'
+
+class UserId extends Schema.Opaque<UserId>()(Schema.String) {}
+
+const formatUserId = (id: UserId): string => `user:${id}`
+```
+
+If the value needs more data, model that data in the schema rather than attaching fields to the class.
 
 [Implementation](https://github.com/totto2727-org/oxlint/blob/main/src/upstream/effect/no-opaque-instance-fields.ts) · [Acceptance cases](https://github.com/totto2727-org/oxlint/blob/main/src/upstream/effect/rules.test.ts)

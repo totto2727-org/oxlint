@@ -1,37 +1,39 @@
 # rules/no-for-loops
 
-Use collection or Effect combinators for iteration.
+## What it does
 
-## Purpose and behavior
+Reports `for`, `for...of`, `for await...of`, and `for...in` loop statements. Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports classic `for`, `for...of`, `for await...of`, and `for...in`, but not `while`. Use Array or Iterable combinators for synchronous iteration, `Effect.forEach` for effects, or `Stream.runForEach` for streams. Use `Object.keys` or `Object.entries` for own properties.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/no-for-loops": "error"`.
-
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-for (const value of values) visit(value)
+```ts
+for (let i = 0; i < items.length; i++) {
+  process(items[i])
+}
+for (const item of items) {
+  process(item)
+}
+for (const key in record) {
+  visit(key)
+}
+for await (const chunk of stream) {
+  handle(chunk)
+}
 ```
 
-## Valid example
+### Correct
 
-```tsx
-import { Iterable } from 'effect'
+```ts
+import { Array, Effect, Record, Stream } from 'effect'
 
-Iterable.forEach(values, visit)
+const mapped = Array.map(items, transform)
+const effectful = Effect.forEach(items, processEffect)
+const entries = Record.toEntries(record)
+const consumed = Stream.runForEach(stream, handleEffect)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/no-for-loops -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[no-for-loops.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-for-loops.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-for-loops.test.ts)
+Effect provides `Array` / `Iterable` combinators, `Record` helpers, `Effect.forEach`, and `Stream.runForEach`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/no-for-loops -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

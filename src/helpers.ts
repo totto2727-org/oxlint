@@ -54,3 +54,21 @@ export const getImportSource = (node: unknown): string | undefined => {
   }
   return undefined
 }
+
+export const EFFECT_ALTERNATIVE_POLICY =
+  'Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.'
+
+export const buildEffectAlternativeMessage = ({
+  alternative,
+  banned,
+  detail,
+}: {
+  alternative: string
+  banned: string
+  detail?: string
+}): string => {
+  const lead = `Effect provides ${alternative}; always use it instead of ${banned}.`
+  return Predicate.isString(detail)
+    ? `${lead} ${detail} ${EFFECT_ALTERNATIVE_POLICY}`
+    : `${lead} ${EFFECT_ALTERNATIVE_POLICY}`
+}

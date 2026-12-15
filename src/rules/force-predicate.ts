@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
 
-import { isEqualityOperator, isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, isEqualityOperator, isReportable } from '#src/helpers.ts'
 
 const typeofToPredicateMap: Record<string, string> = {
   bigint: 'Predicate.isBigInt',
@@ -58,11 +58,19 @@ const comparisonMessage = (left: unknown, right: unknown): string | undefined =>
   const kind = getNullishSide(left) ?? getNullishSide(right)
   if (Predicate.isNotNullish(kind)) {
     const predicate = kind === 'null' ? 'Predicate.isNull' : 'Predicate.isUndefined'
-    return `Use ${predicate}() instead of direct ${kind} comparison`
+    return buildEffectAlternativeMessage({
+      alternative: `\`${predicate}()\``,
+      banned: `direct \`${kind}\` comparison`,
+    })
   }
   const type = resolveTypeStr(left, right)
   const predicate = Predicate.isNullish(type) ? undefined : typeofToPredicateMap[type]
-  return Predicate.isNullish(predicate) ? undefined : `Use ${predicate}() instead of typeof comparison`
+  return Predicate.isNullish(predicate)
+    ? undefined
+    : buildEffectAlternativeMessage({
+        alternative: `\`${predicate}()\``,
+        banned: '`typeof` comparison',
+      })
 }
 
 export const forcePredicate: Rule = {

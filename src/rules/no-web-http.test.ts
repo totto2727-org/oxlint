@@ -6,7 +6,12 @@ runRuleTest('no-web-http', noWebHttp, {
   invalid: [
     {
       code: "new Request('https://example.com')",
-      errors: [{ message: /effect\/http.*HttpServerRequest.*HttpServerResponse.*rules\/no-web-http/u }],
+      errors: [
+        {
+          message:
+            /Effect provides `effect\/http`.*HttpServerRequest.*HttpServerResponse.*Never compromise.*Suppress this rule only/u,
+        },
+      ],
     },
     { code: "new Response('ok', { status: 200 })", errors: 1 },
     { code: "new Headers({ authorization: 'Bearer token' })", errors: 1 },

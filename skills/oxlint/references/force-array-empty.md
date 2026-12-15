@@ -1,38 +1,30 @@
 # rules/force-array-empty
 
-Use Effect Array predicates for empty and non-empty checks.
+## What it does
 
-## Purpose and behavior
+Reports `.length` comparisons that test whether an array is empty or non-empty (`=== 0`, `!== 0`, `> 0`, `<= 0`, `< 1`, `>= 1`, in either operand order). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports .length comparisons with 0 or 1 that test emptiness, including reversed operands. The rule ignores other thresholds, impossible negative checks and always-true checks. It checks syntax, not whether the receiver is an array.
+Allows other length checks such as `items.length === 2` or `items.length > 3`.
 
-## Options
+## Examples
 
-No configurable options. Enable with `"rules/force-array-empty": "error"`.
+### Incorrect
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (arr.length === 0) {
-}
+```ts
+if (items.length === 0) return []
+if (items.length > 0) process(items)
+if (1 <= items.length) process(items)
 ```
 
-## Valid example
+### Correct
 
-```tsx
+```ts
 import { Array } from 'effect'
-if (Array.isArrayEmpty(arr)) {
-}
+
+if (Array.isArrayEmpty(items)) return []
+if (Array.isReadonlyArrayNonEmpty(items)) process(items)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/force-array-empty -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[force-array-empty.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-array-empty.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-array-empty.test.ts)
+Effect provides `Array.isArrayEmpty()`, `Array.isReadonlyArrayEmpty()`, `Array.isArrayNonEmpty()`, and `Array.isReadonlyArrayNonEmpty()`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/force-array-empty -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

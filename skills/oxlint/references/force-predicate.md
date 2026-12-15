@@ -1,37 +1,29 @@
 # rules/force-predicate
 
-Replace direct null, undefined and typeof comparisons with predicates.
+## What it does
 
-## Purpose and behavior
+Reports direct equality comparisons against `null` or `undefined` and `typeof x === '...'` checks (`string`, `number`, `boolean`, `bigint`, `symbol`, `function`, `object`, `undefined`). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports null/undefined equality checks and supported typeof string comparisons. The rule ignores numeric comparisons. With prefer-is-nullish enabled, use Predicate.isNullish or isNotNullish unless you need to distinguish null from undefined.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/force-predicate": "error"`.
-
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (typeof x === 'string') {
-}
+```ts
+if (value === null) return
+if (value !== undefined) use(value)
+if (typeof input === 'string') parse(input)
 ```
 
-## Valid example
+### Correct
 
-```tsx
-if (Predicate.isString(x)) {
-}
+```ts
+import { Predicate } from 'effect'
+
+if (Predicate.isNullish(value)) return
+if (Predicate.isNotNullish(value)) use(value)
+if (Predicate.isString(input)) parse(input)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/force-predicate -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[force-predicate.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-predicate.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/force-predicate.test.ts)
+Effect provides `Predicate` type guards (`Predicate.isNullish`, `Predicate.isString`, `Predicate.isNumber`, `Predicate.isObject`, etc.). Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/force-predicate -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

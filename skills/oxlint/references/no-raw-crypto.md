@@ -1,43 +1,39 @@
 # rules/no-raw-crypto
 
-Use Effect crypto services instead of calling Web Crypto or Node.js crypto directly.
+## What it does
 
-## Purpose and behavior
+Reports runtime references to the global Web `crypto` object (including `globalThis`, `global`, `self`, `window`, and destructuring) as well as static imports, dynamic imports, `require()`, and re-exports of `node:crypto` or `crypto`. Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports direct references to the global `crypto` object, including through `globalThis`, `global`, `self` and `window`.
-It also reports imports, direct `require` calls and re-exports with the literal specifier `node:crypto` or `crypto`.
-Wrapping a raw API in `Effect.tryPromise` still triggers the rule.
-The rule does not trace aliases of global objects and ignores local bindings and type-only references.
-The shared preset also keeps `rules/no-node-imports` enabled without exceptions, so a static `node:crypto` import can receive both diagnostics.
+Allows locally shadowed `crypto` bindings and type-only imports/references.
 
-## Options
+## Examples
 
-The rule has no options.
-
-## Invalid example
+### Incorrect
 
 ```ts
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 
-const id = randomUUID()
+const id = crypto.randomUUID()
+const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes)
+const hash = createHash('sha256').update(bytes).digest('hex')
 ```
 
-## Valid example
+### Correct
 
 ```ts
 import { Effect } from 'effect'
-import { SecureRandom } from 'effect/crypto'
+import { Digest, SecureRandom } from 'effect/crypto'
 
-const id = Effect.gen(function* () {
-  const random = yield* SecureRandom.SecureRandom
-  return yield* random.uuidV4()
-})
+const hashAndId = (bytes: Uint8Array) =>
+  Effect.gen(function* () {
+    const digest = yield* Digest.Digest
+    const random = yield* SecureRandom.SecureRandom
+    const hash = yield* digest.digest(Digest.sha256, bytes)
+    const token = yield* random.nextBytes(16)
+    return { hash, token }
+  })
 ```
 
-Provide `SecureRandom.layerWebCrypto` when composing the application's layers.
-For digests, use `Digest.Digest` with `Digest.layerWebCrypto`.
-The rule has no automatic fix.
+## When to suppress
 
-## Source and tests
-
-[Implementation](https://github.com/totto2727-org/oxlint/blob/2ee7fcec82703671bec2b0b5a879ec9704265e0c/src/rules/no-raw-crypto.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/2ee7fcec82703671bec2b0b5a879ec9704265e0c/src/rules/no-raw-crypto.test.ts)
+Effect provides `effect/crypto` (`Digest.Digest` with `Digest.layerWebCrypto`, `SecureRandom.SecureRandom` with `SecureRandom.layerWebCrypto`). Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/no-raw-crypto -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

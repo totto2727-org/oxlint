@@ -17,6 +17,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [force-iterable-empty](references/force-iterable-empty.md)
 - [force-predicate](references/force-predicate.md)
 - [force-string-empty](references/force-string-empty.md)
+- [no-await-promise-resolve](references/no-await-promise-resolve.md)
 - [no-bigint-literals](references/no-bigint-literals.md)
 - [no-direct-tag-access](references/no-direct-tag-access.md)
 - [no-effect-import-as](references/no-effect-import-as.md)

@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
 
-import { isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, isReportable } from '#src/helpers.ts'
 
 import { classifySizeComparison } from './force-array-empty.ts'
 
@@ -29,10 +29,10 @@ export const forceIterableEmpty: Rule = {
         if (Predicate.isNullish(kind)) {
           return
         }
-        const message =
-          kind === 'empty'
-            ? 'Use Iterable.isEmpty() instead of Iterable.size() === 0 comparison'
-            : 'Use !Iterable.isEmpty() instead of Iterable.size() comparison'
+        const message = buildEffectAlternativeMessage({
+          alternative: kind === 'empty' ? '`Iterable.isEmpty()`' : '`!Iterable.isEmpty()`',
+          banned: kind === 'empty' ? '`Iterable.size() === 0` comparison' : '`Iterable.size()` comparison',
+        })
         context.report({
           message,
           node,

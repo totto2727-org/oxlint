@@ -1,11 +1,33 @@
 # rules/no-unused-internal
 
-Read the diagnostic before removing a declaration. The rule checks production use of `@internal` exports and whether they leak through public re-exports or public type signatures.
+## What it does
 
-- **Unused export:** remove the export if the declaration is private to the file. Delete the declaration if nothing needs it.
-- **Public re-export:** remove the re-export instead of importing the symbol just to silence the diagnostic.
-- **Public signature:** expose a public type that describes the caller's contract. If a type is intentionally public, review its API and remove the `@internal` designation rather than leaking it accidentally.
+Reports `@internal` exports that are unused in production code, leaked through public re-exports, or referenced by public type signatures. Run lint from the project workspace so cross-file usage is checked.
 
-Run lint from the project workspace. A single isolated snippet cannot demonstrate whether production sources use an export.
+## Examples
+
+### Incorrect
+
+```ts
+/** @internal */
+export const helper = (value: string) => value.trim()
+
+// Leaking an @internal symbol through a public re-export or public signature
+export { helper } from './internal.ts'
+export const run = (input: InternalConfig): void => {}
+```
+
+### Correct
+
+```ts
+// Keep file-private helpers unexported
+const helper = (value: string) => value.trim()
+
+// Expose a public type for public signatures instead of an @internal type
+export interface PublicConfig {
+  readonly timeoutMs: number
+}
+export const run = (input: PublicConfig): void => {}
+```
 
 [Implementation](https://github.com/totto2727-org/oxlint/blob/main/src/upstream/effect/no-unused-internal.ts) · [Multi-file acceptance cases](https://github.com/totto2727-org/oxlint/blob/main/src/upstream/effect/rules.test.ts)

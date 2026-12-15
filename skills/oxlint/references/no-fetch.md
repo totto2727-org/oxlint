@@ -1,35 +1,35 @@
 # rules/no-fetch
 
-Use Effect HttpClient instead of calling global fetch.
+## What it does
 
-## Purpose and behavior
+Reports runtime calls to `fetch()`, `globalThis.fetch()`, `window.fetch()`, `self.fetch()`, and `global.fetch()`, as well as TypeScript `typeof` queries against those globals (`typeof fetch`, `typeof globalThis.fetch`, etc.). Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports `fetch()`, `globalThis.fetch()`, `window.fetch()`, `self.fetch()`, and `global.fetch()`, as well as TypeScript `typeof` type queries against those globals (`typeof fetch`, `typeof globalThis.fetch`, `typeof window.fetch`, `typeof self.fetch`, `typeof global.fetch`). The rule ignores other `client.fetch` calls, references without a call, and `typeof` queries against locally shadowed bindings. Use Effect `HttpClient` or `Context.Service.Shape<typeof FetchHttpClient.Fetch>` instead.
+Allows method calls on other objects (`client.fetch(...)`) and `typeof` queries against locally shadowed bindings.
 
-## Options
+## Examples
 
-No configurable options. Enable with `"rules/no-fetch": "error"`.
+### Incorrect
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-fetch('https://example.com')
+```ts
+const res = await fetch('https://example.com')
+const res2 = await globalThis.fetch('https://example.com')
+type FetchFn = typeof globalThis.fetch
 ```
 
-## Valid example
+### Correct
 
-```tsx
-httpClient.get('https://example.com')
+```ts
+import { Context, Effect } from 'effect'
+import { FetchHttpClient, HttpClient } from 'effect/http'
+
+const load = Effect.gen(function* () {
+  const client = yield* HttpClient.HttpClient
+  return yield* client.get('https://example.com')
+})
+
+type FetchService = Context.Service.Shape<typeof FetchHttpClient.Fetch>
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/no-fetch -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[no-fetch.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-fetch.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-fetch.test.ts)
+Effect provides `HttpClient` (with `FetchHttpClient`) and `Context.Service.Shape<typeof FetchHttpClient.Fetch>`. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/no-fetch -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

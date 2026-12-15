@@ -1,35 +1,30 @@
 # rules/no-node-imports
 
-Prefer Effect Platform services over direct Node built-ins.
+## What it does
 
-## Purpose and behavior
+Reports `import` and `export ... from` declarations targeting Node.js built-in modules (`node:*`). Enabled as an error in both `application` and `library` presets. Options: `string[]` or `{ allow?: string[], allowed?: string[] }` (empty in the shared preset).
 
-The rule checks static imports and re-exports beginning with node:. The allowlist matches exact names after node:, so fs does not allow fs/promises. The rule ignores bare fs, dynamic imports and require calls.
+## Examples
 
-## Options
+### Incorrect
 
-Without options, the rule allows no node: imports. Set a string array, `{ allow: string[] }` or `{ allowed: string[] }`. The rule combines allow and allowed. Example: `["error", { "allow": ["path", "fs/promises"] }]`.
-
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
+```ts
 import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 ```
 
-## Valid example
+### Correct
 
-```tsx
-import { FileSystem } from 'effect'
+```ts
+import { Effect, FileSystem, Path } from 'effect'
+
+const readConfig = Effect.gen(function* () {
+  const fs = yield* FileSystem.FileSystem
+  const path = yield* Path.Path
+  return yield* fs.readFileString(path.join('config', 'app.json'))
+})
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/no-node-imports -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[no-node-imports.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-node-imports.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/no-node-imports.test.ts)
+Effect provides Platform APIs (`effect` / `@effect/platform-node`). Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/no-node-imports -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint or a host-only CLI boundary.

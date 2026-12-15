@@ -2,6 +2,7 @@ import type { Context, ESTree, Rule, SourceCode } from '@oxlint/plugins'
 import { Array, Predicate } from 'effect'
 
 import { fieldName, unwrapExpression } from '#src/effect-method.ts'
+import { buildEffectAlternativeMessage } from '#src/helpers.ts'
 
 const GLOBAL_RECEIVERS = new Set(['globalThis', 'global', 'self', 'window'])
 const TYPE_REFERENCE_PARENTS = new Set([
@@ -13,8 +14,10 @@ const TYPE_REFERENCE_PARENTS = new Set([
   'TSTypeQuery',
   'TSTypeReference',
 ])
-const GUIDANCE_MESSAGE =
-  'Avoid `Reflect` APIs to bypass TypeScript type checks or object indexing constraints. Use explicit types, Effect `Schema`, `Record`, or `Cloudflare.InferEnv` instead. If low-level reflection (such as a `Proxy` trap) is genuinely required, add a reasoned `oxlint-disable-next-line rules/no-reflect -- <reason>`.'
+const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative: '`Schema`, `Record`, and explicit types (or `Cloudflare.InferEnv`)',
+  banned: 'the global `Reflect` API',
+})
 
 const isReflectProperty = (key: ESTree.Node, computed: boolean): boolean => {
   if (computed && key.type === 'TemplateLiteral' && Array.isArrayEmpty(key.expressions)) {

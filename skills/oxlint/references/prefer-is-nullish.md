@@ -1,37 +1,29 @@
 # rules/prefer-is-nullish
 
-Treat null and undefined uniformly unless the distinction is intentional.
+## What it does
 
-## Purpose and behavior
+Reports `Predicate.isNull`, `Predicate.isNotNull`, `Predicate.isUndefined`, and `Predicate.isNotUndefined`. Enabled as an error in both `application` and `library` presets. No options.
 
-The rule reports Predicate.isNull, isNotNull, isUndefined and isNotUndefined member access, including references without calls. Use isNullish or isNotNullish. Give a suppression reason when a boundary requires the distinction between null and undefined.
+## Examples
 
-## Options
+### Incorrect
 
-No configurable options. Enable with `"rules/prefer-is-nullish": "error"`.
+```ts
+import { Predicate } from 'effect'
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (Predicate.isNull(x)) {
-}
+if (Predicate.isNull(value)) return
+if (Predicate.isNotUndefined(value)) use(value)
 ```
 
-## Valid example
+### Correct
 
-```tsx
-if (Predicate.isNullish(x)) {
-}
+```ts
+import { Predicate } from 'effect'
+
+if (Predicate.isNullish(value)) return
+if (Predicate.isNotNullish(value)) use(value)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/prefer-is-nullish -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[prefer-is-nullish.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/prefer-is-nullish.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/prefer-is-nullish.test.ts)
+Effect provides `Predicate.isNullish` and `Predicate.isNotNullish` to treat `null` and `undefined` uniformly. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/prefer-is-nullish -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint that distinguishes `null` from `undefined`.

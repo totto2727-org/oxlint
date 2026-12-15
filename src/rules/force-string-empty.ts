@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate, String } from 'effect'
 
-import { isEqualityOperator, isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, isEqualityOperator, isReportable } from '#src/helpers.ts'
 
 export const isEmptyStringLiteral = (node: unknown): boolean =>
   Predicate.isObject(node) &&
@@ -25,7 +25,10 @@ export const forceStringEmpty: Rule = {
           const isEquality = node['operator'] === '==' || node['operator'] === '==='
           const predicateFn = isEquality ? 'String.isEmpty' : 'String.isNonEmpty'
           context.report({
-            message: `Use ${predicateFn}() instead of direct empty string comparison`,
+            message: buildEffectAlternativeMessage({
+              alternative: `\`${predicateFn}()\``,
+              banned: 'direct empty string comparison',
+            }),
             node,
           })
         }

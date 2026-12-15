@@ -1,36 +1,34 @@
 # rules/prefer-schema-format-validation
 
-Put input format checks in a named Schema.
+## What it does
 
-## Purpose and behavior
+Reports `if` statements that call an inline regex literal's `.test(...)` and reject the input by throwing or yielding a newly constructed failure. Enabled as an error in both `application` and `library` presets. No options.
 
-Reports regex literal `.test()` checks in `if` guards that throw or use `return yield* new …`. It also recognizes negation and `||`, but not a regex stored in a variable. Keep related length or range constraints in the same schema.
+Allows ordinary regex classification that does not reject input.
 
-## Options
+## Examples
 
-No configurable options. Enable with `"rules/prefer-schema-format-validation": "error"`.
+### Incorrect
 
-## Invalid example
-
-Examples cover this rule only. They may omit imports or declarations.
-
-```tsx
-if (!/^[a-z]+$/u.test(input)) throw new InvalidInput()
+```ts
+const validateSlug = (input: string) => {
+  if (!/^[a-z0-9-]+$/u.test(input)) {
+    throw new Error('Invalid slug')
+  }
+  return input
+}
 ```
 
-## Valid example
+### Correct
 
-```tsx
-const Slug = Schema.String.check(Schema.isPattern(/^[a-z]+$/u))
+```ts
+import { Schema } from 'effect'
+
+const Slug = Schema.String.pipe(Schema.pattern(/^[a-z0-9-]+$/u), Schema.minLength(1), Schema.maxLength(64))
+
 const decodeSlug = Schema.decodeUnknownEffect(Slug)
 ```
 
-## Fixes and exceptions
+## When to suppress
 
-No automatic fix.
-
-Add `// oxlint-disable-next-line rules/prefer-schema-format-validation -- reason` above the diagnostic line. Explain the exception in `reason`.
-
-## Source and tests
-
-[prefer-schema-format-validation.ts](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/prefer-schema-format-validation.ts) · [Tests](https://github.com/totto2727-org/oxlint/blob/bed13483292d75318f9ca01e124aa666edaa8202/src/rules/prefer-schema-format-validation.test.ts)
+Effect provides named `Schema` definitions (with length or range constraints). Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress with `oxlint-disable-next-line rules/prefer-schema-format-validation -- <reason>` only when application-level changes cannot resolve it, such as an external library type constraint.

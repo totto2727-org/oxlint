@@ -4,6 +4,7 @@ import { forceArrayEmpty } from './rules/force-array-empty.ts'
 import { forceIterableEmpty } from './rules/force-iterable-empty.ts'
 import { forcePredicate } from './rules/force-predicate.ts'
 import { forceStringEmpty } from './rules/force-string-empty.ts'
+import { noAwaitPromiseResolve } from './rules/no-await-promise-resolve.ts'
 import { noDirectTagAccess } from './rules/no-direct-tag-access.ts'
 import { noEffectImportAs } from './rules/no-effect-import-as.ts'
 import { noEffectProvide } from './rules/no-effect-provide.ts'
@@ -27,8 +28,8 @@ import { noRawCrypto } from './rules/no-raw-crypto.ts'
 import { noReadonly } from './rules/no-readonly.ts'
 import { noRedundantAlias } from './rules/no-redundant-alias.ts'
 import { noReflect } from './rules/no-reflect.ts'
-import { noStringStyle } from './rules/no-string-style.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
+import { noStringStyle } from './rules/no-string-style.ts'
 import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { noWebHttp } from './rules/no-web-http.ts'
@@ -57,6 +58,7 @@ const plugin = {
     'force-iterable-empty': forceIterableEmpty,
     'force-predicate': forcePredicate,
     'force-string-empty': forceStringEmpty,
+    'no-await-promise-resolve': noAwaitPromiseResolve,
     'no-bigint-literals': noBigintLiterals,
     'no-direct-tag-access': noDirectTagAccess,
     'no-effect-import-as': noEffectImportAs,

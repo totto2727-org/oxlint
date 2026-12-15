@@ -1,11 +1,13 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Array, Option, Predicate } from 'effect'
 
-import { getImportSource, hasProperty, isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, getImportSource, hasProperty, isReportable } from '#src/helpers.ts'
 
 const NODE_PROTOCOL = 'node:'
-const NODE_IMPORT_GUIDANCE_MESSAGE =
-  'Avoid Node.js built-in imports. Prefer Effect Platform APIs from `effect` / `@effect/platform-node`. If the import is unavoidable, document the reason at that import.'
+const NODE_IMPORT_GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
+  alternative: 'Platform APIs (`effect` / `@effect/platform-node`)',
+  banned: 'Node.js built-in imports (`node:*`)',
+})
 
 export const getNodeBuiltinSpecifier = (source: string): string | undefined => {
   if (!source.startsWith(NODE_PROTOCOL)) {

@@ -1,7 +1,7 @@
 import type { Context, Rule } from '@oxlint/plugins'
 import { Predicate } from 'effect'
 
-import { getLiteralNumber, isReportable } from '#src/helpers.ts'
+import { buildEffectAlternativeMessage, getLiteralNumber, isReportable } from '#src/helpers.ts'
 
 const isLengthMember = (node: unknown): boolean =>
   Predicate.isObject(node) &&
@@ -80,10 +80,13 @@ export const forceArrayEmpty: Rule = {
         if (Predicate.isNullish(kind)) {
           return
         }
-        const message =
-          kind === 'empty'
-            ? 'Use Array.isArrayEmpty()/Array.isReadonlyArrayEmpty() instead of .length comparison'
-            : 'Use Array.isArrayNonEmpty()/Array.isReadonlyArrayNonEmpty() instead of .length comparison'
+        const message = buildEffectAlternativeMessage({
+          alternative:
+            kind === 'empty'
+              ? '`Array.isArrayEmpty()` / `Array.isReadonlyArrayEmpty()`'
+              : '`Array.isArrayNonEmpty()` / `Array.isReadonlyArrayNonEmpty()`',
+          banned: 'direct `.length` comparison',
+        })
         context.report({
           message,
           node,
