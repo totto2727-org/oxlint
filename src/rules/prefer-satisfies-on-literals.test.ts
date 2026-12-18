@@ -9,12 +9,13 @@ runRuleTest('prefer-satisfies-on-literals', rule, {
       errors: [
         {
           message:
-            'Use `satisfies T` or an explicit variable type annotation instead of `as T` on literal expressions so TypeScript validates the value against the target type. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.',
+            'Use `satisfies T`, an explicit variable type annotation, or `Array.empty<T>()` for empty arrays instead of `as T` on literal expressions so TypeScript validates the value against the target type. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.',
         },
       ],
       filename: 'test.ts',
     },
     { code: `const items = [1, 2] as number[]`, errors: 1, filename: 'test.ts' },
+    { code: `const empty = [] as string[]`, errors: 1, filename: 'test.ts' },
     { code: `const role = 'admin' as Role`, errors: 1, filename: 'test.ts' },
     { code: `const count = 42 as UserId`, errors: 1, filename: 'test.ts' },
     { code: `const flag = true as Flag`, errors: 1, filename: 'test.ts' },
@@ -28,8 +29,8 @@ runRuleTest('prefer-satisfies-on-literals', rule, {
     `const obj = { a: 1 } as const`,
     `const role = 'admin' as const`,
     `const label = \`user-\${id}\` as const`,
-    `const empty = [] as string[]`,
-    `const emptyTyped: string[] = []`,
+    `const emptyTyped: ReadonlyArray<string> = []`,
+    `const emptyFromEffect = Array.empty<string>()`,
     `const parsed = unknownValue as Config`,
     `const result = getValue() as Result`,
   ].map((code) => ({ code, filename: 'test.ts' })),

@@ -196,7 +196,7 @@ If an external runtime boundary genuinely requires an async function, add `oxlin
 
 `no-template-path-concat` reports template literal and `+` string concatenations that join `/` or `\` path separators onto `import.meta.dirname`, `import.meta.filename`, `__dirname`, `__filename`, or `process.cwd()`. Use `Path.Path` from `effect` (`path.join`, `path.resolve`, `path.resolveWithin`, with `Path.layer` or `NodePath.layer` from `@effect/platform-node`) instead. See [the rule reference](skills/oxlint/references/no-template-path-concat.md).
 
-`prefer-satisfies-on-literals` reports `as T` assertions on object literals, non-empty array literals, primitive literals, and template literals. Use `satisfies T` or an explicit variable type annotation instead. `as const` and empty array assertions (`[] as T`) are allowed. See [the rule reference](skills/oxlint/references/prefer-satisfies-on-literals.md).
+`prefer-satisfies-on-literals` reports `as T` assertions on object literals, array literals (including empty `[]`), primitive literals, and template literals. Use `satisfies T`, an explicit variable type annotation, or `Array.empty<T>()` for empty arrays instead. `as const` is allowed. See [the rule reference](skills/oxlint/references/prefer-satisfies-on-literals.md).
 
 ### Effect errors and validation
 

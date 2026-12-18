@@ -104,7 +104,7 @@ const flattenConcat = (node: ESTree.Expression | ESTree.PrivateIdentifier): Segm
 }
 
 const mergeStaticSegments = (segments: Segment[]): Segment[] =>
-  Array.reduce(segments, [] as Segment[], (acc, segment) => {
+  Array.reduce(segments, Array.empty<Segment>(), (acc, segment) => {
     const previous = acc.at(-LAST_COUNT)
     if (segment.kind === 'static' && previous?.kind === 'static') {
       return [...Array.dropRight(acc, LAST_COUNT), { kind: 'static', value: `${previous.value}${segment.value}` }]
