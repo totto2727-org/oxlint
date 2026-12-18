@@ -186,6 +186,16 @@ Local bindings that shadow `Promise` or a global receiver, other `Promise` metho
 Do not add a dummy `await Promise.resolve()` or `await Promise.reject()` to satisfy `require-await`; remove the unnecessary `async` modifier or redesign the function instead.
 If an external runtime boundary genuinely requires an async function, add `oxlint-disable-next-line rules/no-await-promise-resolve -- <reason>` immediately above the `await` expression. See [the rule reference](skills/oxlint/references/no-await-promise-resolve.md).
 
+`no-switch` reports `switch` statements. Use Effect `Match` (`Match.value`, `Match.tag`, `Match.tagsExhaustive`, `Match.literalsExhaustive`, `Match.exhaustive`) instead. See [the rule reference](skills/oxlint/references/no-switch.md).
+
+`no-json-parse` reports calls to global `JSON.parse(...)`, including access through `globalThis`, `global`, `self` and `window`. Use `Schema.fromJsonString(...)` with `Schema.decodeUnknownEffect` or `Schema.decodeEffect` instead. See [the rule reference](skills/oxlint/references/no-json-parse.md).
+
+`no-manual-url-assembly` reports template literals with interpolations and string `+` concatenations that assemble `http://` or `https://` URLs or query parameters (`?key=...`, `&key=...`). Use `Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`) instead. Static constant URLs and non-URL text are allowed. See [the rule reference](skills/oxlint/references/no-manual-url-assembly.md).
+
+`no-template-path-concat` reports template literal and `+` string concatenations that join `/` or `\` path separators onto `import.meta.dirname`, `import.meta.filename`, `__dirname`, `__filename`, or `process.cwd()`. Use `Path.Path` from `effect` (`path.join`, `path.resolve`, `path.resolveWithin`, with `Path.layer` or `NodePath.layer` from `@effect/platform-node`) instead. See [the rule reference](skills/oxlint/references/no-template-path-concat.md).
+
+`prefer-satisfies-on-literals` reports `as T` assertions on object literals, non-empty array literals, primitive literals, and template literals. Use `satisfies T` or an explicit variable type annotation instead. `as const` and empty array assertions (`[] as T`) are allowed. See [the rule reference](skills/oxlint/references/prefer-satisfies-on-literals.md).
+
 ### Effect errors and validation
 
 `no-effect-provide` reports calls that supply or override Effect dependencies. Keep requirements visible in leaf Effects, Streams, and Layers and move provision upstream.
@@ -215,7 +225,7 @@ Pair the `Data.TaggedEnum` type with `Data.taggedEnum` to create values.
 Infer TypeScript types from those definitions instead of redeclaring the tag.
 Keep `require-tagged-error` for error constructions that do not define a tag at all.
 
-`prefer-schema-format-validation` reports inline regex tests that reject input by throwing or yielding a newly constructed failure.
+`prefer-schema-format-validation` reports inline regex tests that reject input by throwing, returning `Effect.fail(...)`, or yielding a newly constructed failure or `Effect.fail(...)`.
 Define a named Schema for the format and its length or range constraints. This rule does not report ordinary regex classification or infer the domain of numeric comparisons.
 
 `require-top-level-decoder` reports decoder construction inside a function.
