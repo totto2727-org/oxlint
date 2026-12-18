@@ -18,7 +18,7 @@ describe('let declaration detection', () => {
   })
 
   test('non-object returns false', () => {
-    expect(isLetDeclaration(JSON.parse('null'))).toBe(false)
+    expect(isLetDeclaration(Object.getPrototypeOf(Object.prototype))).toBe(false)
     expect(isLetDeclaration('let')).toBe(false)
   })
 })

@@ -15,26 +15,33 @@ import { noErrorPropertyAccess } from './rules/no-error-property-access.ts'
 import { noEslintDisableComments } from './rules/no-eslint-disable-comments.ts'
 import { noFetch } from './rules/no-fetch.ts'
 import { noForLoops } from './rules/no-for-loops.ts'
+import { noGlobalThis } from './rules/no-global-this.ts'
 import { noIndexFilename } from './rules/no-index-filename.ts'
 import { noInstanceofError } from './rules/no-instanceof-error.ts'
 import { noJsDate } from './rules/no-js-date.ts'
+import { noJsonParse } from './rules/no-json-parse.ts'
 import { noJsxScriptTag } from './rules/no-jsx-script-tag.ts'
 import { noLayerMerge } from './rules/no-layer-merge.ts'
 import { noLet } from './rules/no-let.ts'
 import { noLocalExportList } from './rules/no-local-export-list.ts'
+import { noManualUrlAssembly } from './rules/no-manual-url-assembly.ts'
 import { noNodeImports } from './rules/no-node-imports.ts'
 import { noOptionalErrorCause } from './rules/no-optional-error-cause.ts'
 import { noRawCrypto } from './rules/no-raw-crypto.ts'
+// oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
 import { noReadonly } from './rules/no-readonly.ts'
 import { noRedundantAlias } from './rules/no-redundant-alias.ts'
 import { noReflect } from './rules/no-reflect.ts'
-// oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
 import { noStringStyle } from './rules/no-string-style.ts'
+import { noSwitch } from './rules/no-switch.ts'
 import { noSyncDecode } from './rules/no-sync-decode.ts'
+import { noTemplatePathConcat } from './rules/no-template-path-concat.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { noWebHttp } from './rules/no-web-http.ts'
+import { preferGlobalThisStringRaw } from './rules/prefer-global-this-string-raw.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
+import { preferSatisfiesOnLiterals } from './rules/prefer-satisfies-on-literals.ts'
 import { preferSchemaFormatValidation } from './rules/prefer-schema-format-validation.ts'
 import { requireDisableNextLine } from './rules/require-disable-next-line.ts'
 import { requireDisableReason } from './rules/require-disable-reason.ts'
@@ -70,14 +77,17 @@ const plugin = {
     'no-eslint-disable-comments': noEslintDisableComments,
     'no-fetch': noFetch,
     'no-for-loops': noForLoops,
+    'no-global-this': noGlobalThis,
     'no-import-from-barrel-package': noImportFromBarrelPackage,
     'no-index-filename': noIndexFilename,
     'no-instanceof-error': noInstanceofError,
     'no-js-date': noJsDate,
+    'no-json-parse': noJsonParse,
     'no-jsx-script-tag': noJsxScriptTag,
     'no-layer-merge': noLayerMerge,
     'no-let': noLet,
     'no-local-export-list': noLocalExportList,
+    'no-manual-url-assembly': noManualUrlAssembly,
     'no-node-imports': noNodeImports,
     'no-opaque-instance-fields': noOpaqueInstanceFields,
     'no-optional-error-cause': noOptionalErrorCause,
@@ -86,12 +96,16 @@ const plugin = {
     'no-redundant-alias': noRedundantAlias,
     'no-reflect': noReflect,
     'no-string-style': noStringStyle,
+    'no-switch': noSwitch,
     'no-sync-decode': noSyncDecode,
+    'no-template-path-concat': noTemplatePathConcat,
     'no-type-predicate': noTypePredicate,
     'no-unused-internal': noUnusedInternal,
     'no-web-http': noWebHttp,
+    'prefer-global-this-string-raw': preferGlobalThisStringRaw,
     'prefer-is-nullish': preferIsNullish,
     'prefer-non-unknown-decode': preferNonUnknownDecode,
+    'prefer-satisfies-on-literals': preferSatisfiesOnLiterals,
     'prefer-schema-format-validation': preferSchemaFormatValidation,
     'require-disable-next-line': requireDisableNextLine,
     'require-disable-reason': requireDisableReason,

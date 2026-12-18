@@ -2,7 +2,7 @@
 
 ## What it does
 
-Reports `if` statements that call an inline regex literal's `.test(...)` and reject the input by throwing or yielding a newly constructed failure. Enabled as an error in both `application` and `library` presets. No options.
+Reports `if` statements that call an inline regex literal's `.test(...)` and reject the input by throwing, returning `Effect.fail(...)`, or returning `yield*` of a newly constructed failure or `Effect.fail(...)`. Enabled as an error in both `application` and `library` presets. No options.
 
 Allows ordinary regex classification that does not reject input.
 
@@ -13,9 +13,9 @@ Allows ordinary regex classification that does not reject input.
 ```ts
 const validateSlug = (input: string) => {
   if (!/^[a-z0-9-]+$/u.test(input)) {
-    throw new Error('Invalid slug')
+    return Effect.fail(new InvalidSlug())
   }
-  return input
+  return Effect.succeed(input)
 }
 ```
 

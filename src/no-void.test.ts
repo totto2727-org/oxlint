@@ -1,11 +1,12 @@
 import { NodeServices } from '@effect/platform-node'
 import { expect, layer } from '@effect/vitest'
-import { Effect, FileSystem, Path, Stream } from 'effect'
+import { Effect, FileSystem, Path, Schema, Stream } from 'effect'
 import { ChildProcess } from 'effect/process'
 
 import preset from './preset.ts'
 
 const config = { rules: { 'eslint/no-void': preset.rules['eslint/no-void'] } }
+const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown))
 
 layer(NodeServices.layer)('shared no-void rule', (it) => {
   it.effect('accepts a standalone statement and reports both void expressions', () =>
@@ -36,7 +37,7 @@ layer(NodeServices.layer)('shared no-void rule', (it) => {
         { concurrency: 'unbounded' },
       )
       expect(exitCode).toBe(1)
-      expect(JSON.parse(stdout)).toMatchObject({
+      expect(yield* decodeJson(stdout)).toMatchObject({
         diagnostics: [
           { code: 'eslint(no-void)', labels: [{ span: { line: 3 } }] },
           { code: 'eslint(no-void)', labels: [{ span: { line: 4 } }] },

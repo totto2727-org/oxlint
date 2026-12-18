@@ -43,6 +43,7 @@ const sharedConfig = {
     style: 'error',
     suspicious: 'error',
   },
+  // oxlint-disable-next-line rules/no-template-path-concat -- The synchronous Oxlint preset export resolves the sibling plugin path without an Effect runtime.
   jsPlugins: [`${import.meta.dirname}/plugin.js`],
   options: { typeAware: true },
   overrides: [

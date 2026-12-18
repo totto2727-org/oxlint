@@ -18,7 +18,7 @@ describe('date identifier detection', () => {
   })
 
   test('non-object returns false', () => {
-    expect(isDateIdentifier(JSON.parse('null'))).toBe(false)
+    expect(isDateIdentifier(Object.getPrototypeOf(Object.prototype))).toBe(false)
   })
 })
 

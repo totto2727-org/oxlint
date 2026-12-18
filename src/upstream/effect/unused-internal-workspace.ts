@@ -5,7 +5,10 @@ import * as fs from 'node:fs'
 // oxlint-disable-next-line rules/no-node-imports -- Workspace and module resolution use host filesystem paths.
 import path from 'node:path'
 
-import { Array, Predicate } from 'effect'
+import { Array, Option, Predicate, Schema } from 'effect'
+
+const PackageManifest = Schema.Struct({ name: Schema.String })
+const decodePackageManifest = Schema.decodeUnknownOption(Schema.fromJsonString(PackageManifest))
 
 export const normalizePathName = (filename: string): string => path.resolve(filename).split(path.sep).join('/')
 
@@ -50,13 +53,9 @@ export const findWorkspacePackages = (cwd: string): Map<string, string> => {
   const visit = (directory: string): void => {
     const packageJson = path.join(directory, 'package.json')
     if (pathExists(packageJson)) {
-      try {
-        const json: unknown = JSON.parse(readText(packageJson))
-        if (Predicate.isObject(json) && Predicate.isString(json['name'])) {
-          packages.set(json['name'], directory)
-        }
-      } catch {
-        // Ignore malformed package metadata; TypeScript will report that elsewhere.
+      const manifest = decodePackageManifest(readText(packageJson))
+      if (Option.isSome(manifest)) {
+        packages.set(manifest.value.name, directory)
       }
       return
     }
