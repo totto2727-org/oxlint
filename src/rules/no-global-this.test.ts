@@ -1,0 +1,42 @@
+import { runRuleTest } from '#src/__fixtures__/run-rule-test.ts'
+
+import { noGlobalThis as rule } from './no-global-this.ts'
+
+runRuleTest('no-global-this', rule, {
+  invalid: [
+    {
+      code: `globalThis.setTimeout(fn, 10)`,
+      errors: [
+        {
+          message:
+            'Effect provides `Context.Service` / `Layer` dependency injection and Effect platform/runtime modules (instead of global state or ambient host globals); always use it instead of `globalThis` references. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.',
+        },
+      ],
+    },
+    { code: `const root = globalThis`, errors: 1 },
+    { code: `const { crypto } = globalThis`, errors: 1 },
+    { code: `({ fetch: fn } = globalThis)`, errors: 1 },
+    { code: `globalThis['myCache'] = new Map()`, errors: 1 },
+    { code: `globalThis?.navigator`, errors: 1 },
+    { code: `window.globalThis`, errors: 1 },
+    { code: `self['globalThis']`, errors: 1 },
+    { code: 'global[`globalThis`]', errors: 1 },
+    { code: `const { globalThis: root } = window`, errors: 1 },
+    { code: `({ globalThis: root } = self)`, errors: 1 },
+    { code: `type Root = typeof globalThis`, errors: 1, filename: 'test.ts' },
+    { code: `type FetchFn = typeof globalThis.fetch`, errors: 1, filename: 'test.ts' },
+    { code: `type GlobalHeaders = globalThis.Headers`, errors: 1, filename: 'test.ts' },
+    { code: `globalThis.foo`, errors: 1, languageOptions: { env: { es2024: true } } },
+  ],
+  valid: [
+    `const globalThis = { value: 1 }; globalThis.value`,
+    `function run(globalThis) { return globalThis.value }`,
+    `const holder = { globalThis: 1 }; holder.globalThis`,
+    `function run(window, self, global) { return [window.globalThis, self.globalThis, global.globalThis] }`,
+    { code: `interface Container { globalThis: string }`, filename: 'test.ts' },
+    {
+      code: `function run(globalThis: { value: number }) { type Value = typeof globalThis.value }`,
+      filename: 'test.ts',
+    },
+  ],
+})

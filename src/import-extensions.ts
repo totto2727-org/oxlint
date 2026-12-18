@@ -77,10 +77,8 @@ export const normalizeImportExtension = (value: string, mode: ImportExtensionMod
 const quoteLiteral = (value: string, quote: string): string => {
   const encoded = JSON.stringify(value)
   if (quote === "'") {
-    return `'${encoded
-      .replaceAll(/^"|"$/gu, '')
-      .replaceAll(globalThis.String.raw`\"`, '"')
-      .replaceAll("'", globalThis.String.raw`\'`)}'`
+    // oxlint-disable-next-line unicorn/prefer-string-raw -- Effect's String import shadows global String.raw in this module.
+    return `'${encoded.replaceAll(/^"|"$/gu, '').replaceAll('\\"', '"').replaceAll("'", "\\'")}'`
   }
   return encoded
 }

@@ -92,6 +92,7 @@ describe('standard rule policy', () => {
     'rules/no-effect-subpath-import',
     'rules/no-fetch',
     'rules/no-for-loops',
+    'rules/no-global-this',
     'rules/no-import-from-barrel-package',
     'rules/no-json-parse',
     'rules/no-jsx-script-tag',

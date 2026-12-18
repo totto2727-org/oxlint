@@ -188,6 +188,8 @@ If an external runtime boundary genuinely requires an async function, add `oxlin
 
 `no-switch` reports `switch` statements. Use Effect `Match` (`Match.value`, `Match.tag`, `Match.tagsExhaustive`, `Match.literalsExhaustive`, `Match.exhaustive`) instead. See [the rule reference](skills/oxlint/references/no-switch.md).
 
+`no-global-this` reports references to the global `globalThis` object, including property access, destructuring, aliasing, access through `window` / `self` / `global`, and `typeof globalThis` / `globalThis.*` type references. Use `Context.Service` / `Layer` dependency injection and Effect platform/runtime modules instead of global state or ambient host globals. See [the rule reference](skills/oxlint/references/no-global-this.md).
+
 `no-json-parse` reports calls to global `JSON.parse(...)`, including access through `globalThis`, `global`, `self` and `window`. Use `Schema.fromJsonString(...)` with `Schema.decodeUnknownEffect` or `Schema.decodeEffect` instead. See [the rule reference](skills/oxlint/references/no-json-parse.md).
 
 `no-manual-url-assembly` reports template literals with interpolations and string `+` concatenations that assemble `http://` or `https://` URLs or query parameters (`?key=...`, `&key=...`). Use `HttpApi` / `HttpApiClient` from `effect/http-api` for REST APIs with dynamic path parameters (such as `/users/:id`), or `Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`) instead. Static constant URLs and non-URL text are allowed. See [the rule reference](skills/oxlint/references/no-manual-url-assembly.md).

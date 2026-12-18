@@ -29,6 +29,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-eslint-disable-comments](references/no-eslint-disable-comments.md)
 - [no-fetch](references/no-fetch.md)
 - [no-for-loops](references/no-for-loops.md)
+- [no-global-this](references/no-global-this.md)
 - [no-import-from-barrel-package](references/no-import-from-barrel-package.md)
 - [no-index-filename](references/no-index-filename.md)
 - [no-instanceof-error](references/no-instanceof-error.md)

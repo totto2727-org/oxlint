@@ -30,6 +30,7 @@ export const presetRuleNames = [
   'no-error-property-access',
   'no-fetch',
   'no-for-loops',
+  'no-global-this',
   'no-import-from-barrel-package',
   'no-instanceof-error',
   'no-js-date',

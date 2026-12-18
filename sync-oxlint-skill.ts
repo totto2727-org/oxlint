@@ -60,6 +60,7 @@ const localRuleNames = new Set([
   'no-empty-object',
   'no-fetch',
   'no-for-loops',
+  'no-global-this',
   'no-instanceof-error',
   'no-js-date',
   'no-json-parse',

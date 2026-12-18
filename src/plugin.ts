@@ -15,6 +15,7 @@ import { noErrorPropertyAccess } from './rules/no-error-property-access.ts'
 import { noEslintDisableComments } from './rules/no-eslint-disable-comments.ts'
 import { noFetch } from './rules/no-fetch.ts'
 import { noForLoops } from './rules/no-for-loops.ts'
+import { noGlobalThis } from './rules/no-global-this.ts'
 import { noIndexFilename } from './rules/no-index-filename.ts'
 import { noInstanceofError } from './rules/no-instanceof-error.ts'
 import { noJsDate } from './rules/no-js-date.ts'
@@ -27,8 +28,8 @@ import { noManualUrlAssembly } from './rules/no-manual-url-assembly.ts'
 import { noNodeImports } from './rules/no-node-imports.ts'
 import { noOptionalErrorCause } from './rules/no-optional-error-cause.ts'
 import { noRawCrypto } from './rules/no-raw-crypto.ts'
-import { noReadonly } from './rules/no-readonly.ts'
 // oxlint-disable-next-line import/max-dependencies -- This plugin entrypoint registers all rule modules in the exported registry.
+import { noReadonly } from './rules/no-readonly.ts'
 import { noRedundantAlias } from './rules/no-redundant-alias.ts'
 import { noReflect } from './rules/no-reflect.ts'
 import { noStringStyle } from './rules/no-string-style.ts'
@@ -75,6 +76,7 @@ const plugin = {
     'no-eslint-disable-comments': noEslintDisableComments,
     'no-fetch': noFetch,
     'no-for-loops': noForLoops,
+    'no-global-this': noGlobalThis,
     'no-import-from-barrel-package': noImportFromBarrelPackage,
     'no-index-filename': noIndexFilename,
     'no-instanceof-error': noInstanceofError,
