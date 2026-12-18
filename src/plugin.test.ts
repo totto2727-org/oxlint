@@ -189,10 +189,10 @@ describe('standard rule options', () => {
     ])
   })
 
-  test('allows magic numbers only in test files', () => {
+  test('ignores 0 and 1 in production and allows magic numbers in test files', () => {
     expect(productionRules['no-magic-numbers']).toStrictEqual([
       'error',
-      { ignoreArrayIndexes: true, ignoreDefaultValues: true },
+      { ignore: [0, 1], ignoreArrayIndexes: true, ignoreDefaultValues: true },
     ])
     expect(vitestRules?.['no-magic-numbers']).toBe('off')
   })

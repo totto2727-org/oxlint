@@ -135,7 +135,7 @@ const sharedConfig = {
     'new-cap': ['error', { capIsNew: false }],
     // The import/no-duplicates rule also detects imports that resolve to the same module.
     'no-duplicate-imports': 'off',
-    'no-magic-numbers': ['error', { ignoreArrayIndexes: true, ignoreDefaultValues: true }],
+    'no-magic-numbers': ['error', { ignore: [0, 1], ignoreArrayIndexes: true, ignoreDefaultValues: true }],
     // The unicorn/prefer-ternary rule can require a conditional expression instead of an if/else.
     'no-ternary': 'off',
     // The unicorn/no-null rule replaces null with undefined. Keep explicit undefined available where it is required.
