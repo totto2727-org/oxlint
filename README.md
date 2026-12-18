@@ -188,7 +188,9 @@ If an external runtime boundary genuinely requires an async function, add `oxlin
 
 `no-switch` reports `switch` statements. Use Effect `Match` (`Match.value`, `Match.tag`, `Match.tagsExhaustive`, `Match.literalsExhaustive`, `Match.exhaustive`) instead. See [the rule reference](skills/oxlint/references/no-switch.md).
 
-`no-global-this` reports references to the global `globalThis` and Node.js `global` objects, including property access, destructuring, aliasing, access through `window` / `self`, and `typeof globalThis` / `typeof global` / `globalThis.*` type references (while still allowing browser/Worker APIs like `window.matchMedia` and `self.postMessage`). Use `Context.Service` / `Layer` dependency injection and Effect platform/runtime modules instead of global state or ambient host globals. See [the rule reference](skills/oxlint/references/no-global-this.md).
+`no-global-this` reports references to the global `globalThis` and Node.js `global` objects, including property access, destructuring, aliasing, access through `window` / `self`, and `typeof globalThis` / `typeof global` / `globalThis.*` type references (while allowing `globalThis.String.raw` and browser/Worker APIs like `window.matchMedia` and `self.postMessage`). Use `Context.Service` / `Layer` dependency injection and Effect platform/runtime modules instead of global state or ambient host globals. See [the rule reference](skills/oxlint/references/no-global-this.md).
+
+`prefer-global-this-string-raw` reports bare global `String.raw` references and requires `globalThis.String.raw` so `String.raw` does not conflict with `import { String } from 'effect'`. See [the rule reference](skills/oxlint/references/prefer-global-this-string-raw.md).
 
 `no-json-parse` reports calls to global `JSON.parse(...)`, including access through `globalThis`, `global`, `self` and `window`. Use `Schema.fromJsonString(...)` with `Schema.decodeUnknownEffect` or `Schema.decodeEffect` instead. See [the rule reference](skills/oxlint/references/no-json-parse.md).
 

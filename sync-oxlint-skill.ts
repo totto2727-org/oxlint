@@ -72,6 +72,7 @@ const localRuleNames = new Set([
   'no-switch',
   'no-template-path-concat',
   'no-web-http',
+  'prefer-global-this-string-raw',
   'prefer-is-nullish',
   'prefer-satisfies-on-literals',
   'prefer-schema-format-validation',

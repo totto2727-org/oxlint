@@ -54,6 +54,7 @@ For preset selection, see the [package documentation](https://github.com/totto27
 - [no-type-predicate](references/no-type-predicate.md)
 - [no-unused-internal](references/no-unused-internal.md)
 - [no-web-http](references/no-web-http.md)
+- [prefer-global-this-string-raw](references/prefer-global-this-string-raw.md)
 - [prefer-is-nullish](references/prefer-is-nullish.md)
 - [prefer-non-unknown-decode](references/prefer-non-unknown-decode.md)
 - [prefer-satisfies-on-literals](references/prefer-satisfies-on-literals.md)

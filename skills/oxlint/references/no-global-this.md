@@ -4,7 +4,7 @@
 
 Reports references to the global `globalThis` and Node.js `global` objects, including property access, assignment, destructuring, aliasing, access through `window` or `self` (`window.globalThis`, `self.globalThis`, `window.global`, `self.global`), `typeof globalThis` / `typeof global` type queries, and `globalThis.*` type references. Enabled as an error in both `application` and `library` presets. No options.
 
-Allows locally shadowed `globalThis` or `global` bindings, unrelated object or interface properties, and browser/Worker globals such as `window.matchMedia` or `self.postMessage`.
+Allows `globalThis.String.raw` (to avoid shadowing conflicts with `import { String } from 'effect'`), locally shadowed `globalThis` or `global` bindings, unrelated object or interface properties, and browser/Worker globals such as `window.matchMedia` or `self.postMessage`. `globalThis.String`, `globalThis.String.fromCharCode`, and `global.String.raw` remain forbidden.
 
 ## Examples
 

@@ -44,6 +44,30 @@ const createGlobalLookup = (source: SourceCode) => {
   }
 }
 
+const isAllowedGlobalThisStringRaw = (node: ESTree.Node): boolean => {
+  if (node.type !== 'Identifier' || node.name !== 'globalThis' || !('parent' in node)) {
+    return false
+  }
+  const stringAccess = node.parent
+  if (
+    stringAccess.type !== 'MemberExpression' ||
+    stringAccess.computed ||
+    stringAccess.object !== node ||
+    stringAccess.property.type !== 'Identifier' ||
+    stringAccess.property.name !== 'String'
+  ) {
+    return false
+  }
+  const rawAccess = stringAccess.parent
+  return (
+    rawAccess.type === 'MemberExpression' &&
+    !rawAccess.computed &&
+    rawAccess.object === stringAccess &&
+    rawAccess.property.type === 'Identifier' &&
+    rawAccess.property.name === 'raw'
+  )
+}
+
 const reportBannedGlobal = (context: Context, node: ESTree.Node): void => {
   context.report({ message: GUIDANCE_MESSAGE, node })
 }
@@ -75,7 +99,7 @@ export const noGlobalThis: Rule = {
         reportDestructuredGlobal(node.left, node.right)
       },
       Identifier(node) {
-        if (BANNED_GLOBALS.has(node.name) && isGlobal(node)) {
+        if (BANNED_GLOBALS.has(node.name) && isGlobal(node) && !isAllowedGlobalThisStringRaw(node)) {
           reportBannedGlobal(context, node)
         }
       },

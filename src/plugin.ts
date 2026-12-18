@@ -38,6 +38,7 @@ import { noSyncDecode } from './rules/no-sync-decode.ts'
 import { noTemplatePathConcat } from './rules/no-template-path-concat.ts'
 import { noTypePredicate } from './rules/no-type-predicate.ts'
 import { noWebHttp } from './rules/no-web-http.ts'
+import { preferGlobalThisStringRaw } from './rules/prefer-global-this-string-raw.ts'
 import { preferIsNullish } from './rules/prefer-is-nullish.ts'
 import { preferNonUnknownDecode } from './rules/prefer-non-unknown-decode.ts'
 import { preferSatisfiesOnLiterals } from './rules/prefer-satisfies-on-literals.ts'
@@ -101,6 +102,7 @@ const plugin = {
     'no-type-predicate': noTypePredicate,
     'no-unused-internal': noUnusedInternal,
     'no-web-http': noWebHttp,
+    'prefer-global-this-string-raw': preferGlobalThisStringRaw,
     'prefer-is-nullish': preferIsNullish,
     'prefer-non-unknown-decode': preferNonUnknownDecode,
     'prefer-satisfies-on-literals': preferSatisfiesOnLiterals,

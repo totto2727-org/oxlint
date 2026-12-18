@@ -107,6 +107,7 @@ describe('standard rule policy', () => {
     'rules/no-switch',
     'rules/no-template-path-concat',
     'rules/no-web-http',
+    'rules/prefer-global-this-string-raw',
     'rules/prefer-satisfies-on-literals',
     'rules/require-disable-next-line',
     'rules/require-disable-reason',

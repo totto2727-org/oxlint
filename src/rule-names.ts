@@ -46,6 +46,7 @@ export const presetRuleNames = [
   'no-template-path-concat',
   'no-type-predicate',
   'no-web-http',
+  'prefer-global-this-string-raw',
   'prefer-is-nullish',
   'prefer-non-unknown-decode',
   'prefer-satisfies-on-literals',
