@@ -9,7 +9,7 @@ runRuleTest('no-manual-url-assembly', rule, {
       errors: [
         {
           message:
-            'Effect provides `Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`); always use it instead of manual URL or query-string assembly via template literals or string concatenation. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.',
+            'Effect provides `HttpApi` / `HttpApiClient` from `effect/http-api` (for REST endpoints with dynamic path parameters) and `Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`); always use it instead of manual URL or query-string assembly via template literals or string concatenation. Never compromise: if this usage can be removed through any design change or refactoring, large or small, remove every occurrence. Suppress this rule only when application-level changes cannot resolve it, such as an external library type constraint.',
         },
       ],
     },

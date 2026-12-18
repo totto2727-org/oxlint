@@ -10,7 +10,7 @@ const LAST_COUNT = 1
 
 const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
   alternative:
-    '`Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`)',
+    '`HttpApi` / `HttpApiClient` from `effect/http-api` (for REST endpoints with dynamic path parameters) and `Url`, `UrlParams`, and `HttpClientRequest` from `effect/http` (or structured `new URL` / `URLSearchParams`)',
   banned: 'manual URL or query-string assembly via template literals or string concatenation',
 })
 
