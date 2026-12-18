@@ -2,9 +2,9 @@
 
 ## What it does
 
-Reports references to the global `globalThis` object, including property access, assignment, destructuring, aliasing, access through `window`, `self`, or `global`, `typeof globalThis` type queries, and `globalThis.*` type references. Enabled as an error in both `application` and `library` presets. No options.
+Reports references to the global `globalThis` and Node.js `global` objects, including property access, assignment, destructuring, aliasing, access through `window` or `self` (`window.globalThis`, `self.globalThis`, `window.global`, `self.global`), `typeof globalThis` / `typeof global` type queries, and `globalThis.*` type references. Enabled as an error in both `application` and `library` presets. No options.
 
-Allows locally shadowed `globalThis` bindings and unrelated object or interface properties named `globalThis`.
+Allows locally shadowed `globalThis` or `global` bindings, unrelated object or interface properties, and browser/Worker globals such as `window.matchMedia` or `self.postMessage`.
 
 ## Examples
 
@@ -12,7 +12,8 @@ Allows locally shadowed `globalThis` bindings and unrelated object or interface 
 
 ```ts
 globalThis.setTimeout(run, 100)
-const cache = globalThis.myCache
+const cache = global.myCache
+const root = window.globalThis
 type FetchFn = typeof globalThis.fetch
 ```
 

@@ -4,18 +4,24 @@ import { Array, Predicate } from 'effect'
 import { fieldName, unwrapExpression } from '#src/effect-method.ts'
 import { buildEffectAlternativeMessage } from '#src/helpers.ts'
 
-const OTHER_GLOBAL_RECEIVERS = new Set(['global', 'self', 'window'])
+const BANNED_GLOBALS = new Set(['global', 'globalThis'])
+const OTHER_GLOBAL_RECEIVERS = new Set(['self', 'window'])
 const GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
   alternative:
     '`Context.Service` / `Layer` dependency injection and Effect platform/runtime modules (instead of global state or ambient host globals)',
-  banned: '`globalThis` references',
+  banned: '`globalThis` and Node `global` references',
 })
 
-const isGlobalThisProperty = (key: ESTree.Node, computed: boolean): boolean => {
+const isBannedGlobalProperty = (key: ESTree.Node, computed: boolean): boolean => {
   if (computed && key.type === 'TemplateLiteral' && Array.isArrayEmpty(key.expressions)) {
-    return key.quasis[0]?.value.cooked === 'globalThis'
+    const cooked = key.quasis[0]?.value.cooked
+    return Predicate.isString(cooked) && BANNED_GLOBALS.has(cooked)
   }
-  return (!computed || key.type === 'Literal') && fieldName(key) === 'globalThis'
+  if (!computed || key.type === 'Literal') {
+    const name = fieldName(key)
+    return Predicate.isString(name) && BANNED_GLOBALS.has(name)
+  }
+  return false
 }
 
 const globalReferences = (source: SourceCode, name: string): Set<ESTree.Node> => {
@@ -38,7 +44,7 @@ const createGlobalLookup = (source: SourceCode) => {
   }
 }
 
-const reportGlobalThis = (context: Context, node: ESTree.Node): void => {
+const reportBannedGlobal = (context: Context, node: ESTree.Node): void => {
   context.report({ message: GUIDANCE_MESSAGE, node })
 }
 
@@ -53,33 +59,33 @@ export const noGlobalThis: Rule = {
       return receiver.type === 'Identifier' && OTHER_GLOBAL_RECEIVERS.has(receiver.name) && isGlobal(receiver)
     }
 
-    const reportDestructuredGlobalThis = (pattern: ESTree.Node, value: ESTree.Expression | null): void => {
+    const reportDestructuredGlobal = (pattern: ESTree.Node, value: ESTree.Expression | null): void => {
       if (pattern.type !== 'ObjectPattern' || !isOtherGlobalReceiver(value)) {
         return
       }
       pattern.properties.forEach((entry) => {
-        if (entry.type === 'Property' && isGlobalThisProperty(entry.key, entry.computed)) {
-          reportGlobalThis(context, entry.key)
+        if (entry.type === 'Property' && isBannedGlobalProperty(entry.key, entry.computed)) {
+          reportBannedGlobal(context, entry.key)
         }
       })
     }
 
     return {
       AssignmentExpression(node) {
-        reportDestructuredGlobalThis(node.left, node.right)
+        reportDestructuredGlobal(node.left, node.right)
       },
       Identifier(node) {
-        if (node.name === 'globalThis' && isGlobal(node)) {
-          reportGlobalThis(context, node)
+        if (BANNED_GLOBALS.has(node.name) && isGlobal(node)) {
+          reportBannedGlobal(context, node)
         }
       },
       MemberExpression(node) {
-        if (isGlobalThisProperty(node.property, node.computed) && isOtherGlobalReceiver(node.object)) {
-          reportGlobalThis(context, node)
+        if (isBannedGlobalProperty(node.property, node.computed) && isOtherGlobalReceiver(node.object)) {
+          reportBannedGlobal(context, node)
         }
       },
       VariableDeclarator(node) {
-        reportDestructuredGlobalThis(node.id, node.init)
+        reportDestructuredGlobal(node.id, node.init)
       },
     }
   },
