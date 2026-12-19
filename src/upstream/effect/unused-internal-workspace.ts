@@ -76,7 +76,7 @@ const resolveSourceFile = (basePath: string): string | undefined => {
   return Predicate.isNullish(candidate) ? undefined : normalizePathName(candidate)
 }
 
-const longestPackageMatch = (source: string, packages: ReadonlyMap<string, string>): string | undefined =>
+const longestPackageMatch = (source: string, packages: Map<string, string>): string | undefined =>
   [...packages.keys()]
     .filter((name) => source === name || source.startsWith(`${name}/`))
     .toSorted((first, second) => second.length - first.length)[0]
@@ -84,7 +84,7 @@ const longestPackageMatch = (source: string, packages: ReadonlyMap<string, strin
 export const resolveModule = (
   source: string,
   containingFile: string,
-  workspacePackages: ReadonlyMap<string, string>,
+  workspacePackages: Map<string, string>,
 ): string | undefined => {
   if (source.startsWith('./') || source.startsWith('../')) {
     return resolveSourceFile(path.resolve(path.dirname(containingFile), source))

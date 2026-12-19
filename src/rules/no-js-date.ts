@@ -3,7 +3,7 @@ import { Predicate } from 'effect'
 
 import { buildEffectAlternativeMessage, isReportable } from '#src/helpers.ts'
 
-const FORBIDDEN_DATE_STATIC_METHODS: ReadonlySet<string> = new Set(['now', 'parse', 'UTC'])
+const FORBIDDEN_DATE_STATIC_METHODS = new Set(['now', 'parse', 'UTC'])
 
 export const isDateIdentifier = (node: unknown): boolean =>
   Predicate.isObject(node) && node['type'] === 'Identifier' && node['name'] === 'Date'

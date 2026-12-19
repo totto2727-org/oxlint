@@ -3,14 +3,7 @@ import { Predicate } from 'effect'
 
 import { hasProperty, isReportable } from '#src/helpers.ts'
 
-const RUNTIME_METHODS: ReadonlySet<string> = new Set([
-  'runCallback',
-  'runFork',
-  'runMain',
-  'runPromise',
-  'runPromiseExit',
-  'runSync',
-])
+const RUNTIME_METHODS = new Set(['runCallback', 'runFork', 'runMain', 'runPromise', 'runPromiseExit', 'runSync'])
 
 export const getRuntimeMethod = (node: unknown): string | undefined => {
   if (

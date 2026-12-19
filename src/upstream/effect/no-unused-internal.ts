@@ -11,12 +11,12 @@ import { normalizePathName } from './unused-internal-workspace.ts'
 
 interface Diagnostic {
   fileName: string
-  range: Readonly<[number, number]>
+  range: [number, number]
   message: string
 }
 
 interface Analysis {
-  diagnosticsByFile: ReadonlyMap<string, Readonly<Diagnostic[]>>
+  diagnosticsByFile: Map<string, Diagnostic[]>
 }
 
 const cache = new Map<string, Analysis>()
@@ -31,7 +31,7 @@ interface SignatureScan {
 }
 
 const findInternalReferences = ({ diagnostics, fileInfo, graph }: SignatureScan, node: ts.Node): void => {
-  const reportReferences = (references: Readonly<InternalExport[]>, name: ts.Node): void => {
+  const reportReferences = (references: InternalExport[], name: ts.Node): void => {
     Array.forEach(references, (internal) => {
       diagnostics.push({
         fileName: fileInfo.fileName,

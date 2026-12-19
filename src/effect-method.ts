@@ -28,7 +28,7 @@ export const unwrapExpression = (node: ESTree.Expression): ESTree.Expression => 
 
 type OperationBinding =
   | { kind: 'entry'; path: string }
-  | { kind: 'module'; operations: ReadonlySet<string> }
+  | { kind: 'module'; operations: Set<string> }
   | { kind: 'operation' }
 
 const staticMember = (node: ESTree.Node, computed: boolean): unknown => {
@@ -55,8 +55,8 @@ const aliasMembers = (binding: ESTree.Node, root: ESTree.Node): string[] | undef
 }
 
 export interface EffectOperationMatcher {
-  entries: ReadonlySet<string>
-  moduleOperations: ReadonlyMap<string, ReadonlySet<string>>
+  entries: Set<string>
+  moduleOperations: Map<string, Set<string>>
 }
 
 interface MemberSelector {

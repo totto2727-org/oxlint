@@ -255,10 +255,10 @@ See [the mode settings, examples, and exceptions](skills/oxlint/references/effec
 
 ### Immutable data types
 
-`no-readonly` reports handwritten TypeScript `readonly` modifiers, including on properties, arrays, tuples, and mapped types.
-Use `Schema.Struct`, `Schema.Array`, or `Schema.Tuple`, and derive the type via `typeof MySchema.Type`.
+`no-readonly` reports handwritten TypeScript `readonly` modifiers (on properties, arrays, tuples, and mapped types) and `Readonly` utility type references (`Readonly`, `ReadonlyArray`, `NonEmptyReadonlyArray`, `ReadonlyRecord`, `ReadonlyMap`, `ReadonlySet`), including qualified references such as `Array.ReadonlyArray`, `Array.NonEmptyReadonlyArray`, and `Record.ReadonlyRecord`.
+Use `Schema.Struct`, `Schema.Array`, `Schema.NonEmptyArray`, `Schema.Record`, or `Schema.Tuple`, and derive the type via `typeof MySchema.Type` or `Schema.Schema.Type<typeof MySchema>`.
 These schemas infer immutable types by default. They do not freeze values at runtime.
-If an external contract requires the modifier, suppress only the declaration line and state the reason.
+If an external contract requires `readonly` or a `Readonly` utility type, suppress only the declaration line and state the reason.
 
 ## Development
 

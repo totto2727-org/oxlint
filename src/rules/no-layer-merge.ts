@@ -4,9 +4,7 @@ import { createEffectOperationResolver, unwrapExpression } from '#src/effect-met
 
 const entries = new Set(['effect'])
 
-const moduleOperations: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ['effect/Layer', new Set(['merge', 'mergeAll'])],
-])
+const moduleOperations = new Map<string, Set<string>>([['effect/Layer', new Set(['merge', 'mergeAll'])]])
 
 const guidance =
   'Avoid `Layer.merge` and `Layer.mergeAll`. Chain `Layer.provideMerge` one layer at a time at the top-level composition root to supply dependencies explicitly. If merging layers is genuinely required, add a reasoned `oxlint-disable-next-line rules/no-layer-merge -- <reason>`.'

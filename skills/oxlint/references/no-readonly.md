@@ -4,7 +4,7 @@ Derive immutable data types from Effect Schema.
 
 ## Purpose and behavior
 
-Reports `readonly` on class and type members, constructor parameter properties, mapped types (including `-readonly`), and array or tuple type operators. It does not report the `Readonly<T>` utility type.
+Reports `readonly` on class and type members, constructor parameter properties, mapped types (including `-readonly`), array or tuple type operators, and `Readonly` utility type references (`Readonly`, `ReadonlyArray`, `NonEmptyReadonlyArray`, `ReadonlyRecord`, `ReadonlyMap`, `ReadonlySet`), whether bare or qualified (such as `Array.ReadonlyArray`, `Array.NonEmptyReadonlyArray`, and `Record.ReadonlyRecord`).
 
 ## Options
 
@@ -16,6 +16,9 @@ Examples cover this rule only. They may omit imports or declarations.
 
 ```tsx
 type User = { readonly name: string }
+type Users = ReadonlyArray<User>
+type NonEmptyUsers = Array.NonEmptyReadonlyArray<User>
+type ReadonlyUser = Readonly<{ name: string }>
 ```
 
 ## Valid example

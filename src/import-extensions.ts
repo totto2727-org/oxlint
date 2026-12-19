@@ -50,7 +50,7 @@ export const importExtensionSchema = [
 export const getImportExtensionMode = (option: unknown): ImportExtensionMode =>
   Predicate.isObject(option) && option['mode'] === 'js' ? 'js' : 'ts'
 
-const extensionTargets: Readonly<Record<string, Readonly<Record<ImportExtensionMode, string>>>> = {
+const extensionTargets: Record<string, Record<ImportExtensionMode, string>> = {
   '.cjs': { js: '.cjs', ts: '.cts' },
   '.cts': { js: '.cjs', ts: '.cts' },
   '.js': { js: '.js', ts: '.ts' },
