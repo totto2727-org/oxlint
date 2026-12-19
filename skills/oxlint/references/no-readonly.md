@@ -4,7 +4,7 @@ Derive immutable data types from Effect Schema.
 
 ## Purpose and behavior
 
-Reports `readonly` on class and type members, constructor parameter properties, mapped types (including `-readonly`), array or tuple type operators, and bare TypeScript utility type references (`Readonly`, `ReadonlyArray`, `ReadonlyMap`, `ReadonlySet`). Qualified Effect module types such as `Array.NonEmptyReadonlyArray`, `Array.ReadonlyArray`, and `Record.ReadonlyRecord`, as well as `NonEmptyReadonlyArray`, remain allowed.
+Reports `readonly` on class and type members, constructor parameter properties, mapped types (including `-readonly`), array or tuple type operators, and `Readonly` utility type references (`Readonly`, `ReadonlyArray`, `NonEmptyReadonlyArray`, `ReadonlyRecord`, `ReadonlyMap`, `ReadonlySet`), whether bare or qualified (such as `Array.ReadonlyArray`, `Array.NonEmptyReadonlyArray`, and `Record.ReadonlyRecord`).
 
 ## Options
 
@@ -17,6 +17,7 @@ Examples cover this rule only. They may omit imports or declarations.
 ```tsx
 type User = { readonly name: string }
 type Users = ReadonlyArray<User>
+type NonEmptyUsers = Array.NonEmptyReadonlyArray<User>
 type ReadonlyUser = Readonly<{ name: string }>
 ```
 
