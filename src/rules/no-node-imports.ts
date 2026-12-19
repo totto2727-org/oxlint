@@ -31,7 +31,7 @@ const getContextOptions = (context: Context): unknown[] => {
   return Array.isArray(options) ? options : []
 }
 
-export const getAllowedNodeBuiltins = (context: Context): ReadonlySet<string> => {
+export const getAllowedNodeBuiltins = (context: Context): Set<string> => {
   const options = getContextOptions(context)
   const first = Option.getOrUndefined(Array.head(options))
   if (Array.isArray(first)) {

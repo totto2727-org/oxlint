@@ -19,13 +19,13 @@ const emptyLength = 0
 const minimumNonEmptyLength = 1
 
 // Normalize to the size on the left, then keep only exact empty or non-empty checks.
-const reverseOperators: ReadonlyMap<string, string> = new Map([
+const reverseOperators = new Map<string, string>([
   ['<', '>'],
   ['<=', '>='],
   ['>', '<'],
   ['>=', '<='],
 ])
-const compareWithZero: ReadonlyMap<string, EmptyKind> = new Map([
+const compareWithZero = new Map<string, EmptyKind>([
   ['!=', 'non-empty'],
   ['!==', 'non-empty'],
   ['<=', 'empty'],
@@ -33,7 +33,7 @@ const compareWithZero: ReadonlyMap<string, EmptyKind> = new Map([
   ['===', 'empty'],
   ['>', 'non-empty'],
 ])
-const compareWithOne: ReadonlyMap<string, EmptyKind> = new Map([
+const compareWithOne = new Map<string, EmptyKind>([
   ['<', 'empty'],
   ['>=', 'non-empty'],
 ])

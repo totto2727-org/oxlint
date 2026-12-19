@@ -12,7 +12,7 @@ const environmentOperations = [
   'updateService',
 ]
 
-const moduleOperations: ReadonlyMap<string, ReadonlySet<string>> = new Map([
+const moduleOperations = new Map<string, Set<string>>([
   [
     'effect/Effect',
     new Set([

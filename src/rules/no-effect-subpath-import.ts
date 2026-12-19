@@ -9,7 +9,7 @@ const PACKAGE_ENTRY_RE = /^(?<entry>effect|@effect\/[^/]+)(?:\/|$)/u
 const CATEGORY_ENTRY_RE = /^(?<entry>effect\/(?:unstable\/|(?!unstable\/))[^A-Z/][^/]*)(?:\/|$)/u
 const UI_CATEGORY_ENTRY_RE = /^(?<entry>effect\/ui\/(?:html(?:\/testing)?|kit|testing))(?:\/|$)/u
 
-const STANDALONE_ENTRIES: ReadonlySet<string> = new Set([
+const STANDALONE_ENTRIES = new Set([
   // Effect documents this side-effect entry for enabling Schema JIT globally.
   'effect/schema/SchemaJITCompiler/enable',
   // These documented integrations keep HTTP and Vite dependencies out of the browser category.

@@ -3,7 +3,7 @@ import { Array, Predicate } from 'effect'
 
 import { buildEffectAlternativeMessage, hasProperty, isReportable } from '#src/helpers.ts'
 
-const FETCH_GLOBALS: ReadonlySet<string> = new Set(['global', 'globalThis', 'self', 'window'])
+const FETCH_GLOBALS = new Set(['global', 'globalThis', 'self', 'window'])
 const FETCH_GUIDANCE_MESSAGE = buildEffectAlternativeMessage({
   alternative: '`HttpClient` (with the `FetchHttpClient` layer)',
   banned: 'the global `fetch`',

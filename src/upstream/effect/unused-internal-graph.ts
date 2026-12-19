@@ -23,7 +23,7 @@ export interface InternalExport {
   fileName: string
   declaration: ts.Node
   name: string
-  range: Readonly<[number, number]>
+  range: [number, number]
   used: boolean
 }
 
@@ -42,17 +42,17 @@ export interface FileInfo {
 }
 
 export interface WorkspaceGraph {
-  files: ReadonlyMap<string, FileInfo>
-  packages: ReadonlyMap<string, string>
+  files: Map<string, FileInfo>
+  packages: Map<string, string>
 }
 
 const isInternalPath = (fileName: string): boolean => /\/src\/(?:.*\/)?internal\//u.test(normalizePathName(fileName))
 
 export const getExports = (
-  fileInfos: ReadonlyMap<string, FileInfo>,
+  fileInfos: Map<string, FileInfo>,
   fileName: string | undefined,
   exportName: string,
-): Readonly<InternalExport[]> => {
+): InternalExport[] => {
   if (Predicate.isNullish(fileName)) {
     return []
   }
@@ -63,7 +63,7 @@ export const getReExportedInternals = (
   graph: WorkspaceGraph,
   fileInfo: FileInfo,
   specifier: ts.ExportSpecifier,
-): Readonly<InternalExport[]> => {
+): InternalExport[] => {
   const exportDeclaration = specifier.parent.parent
   const importedName = (specifier.propertyName ?? specifier.name).text
   if (
@@ -84,7 +84,7 @@ export const getReExportedInternals = (
   ]
 }
 
-const markUsed = (exports: Readonly<InternalExport[]>, node: ts.Node): void => {
+const markUsed = (exports: InternalExport[], node: ts.Node): void => {
   Array.forEach(exports, (internal) => {
     if (!isInside(node, internal.declaration)) {
       internal.used = true
@@ -109,11 +109,7 @@ const collectNamedImports = (fileInfo: FileInfo, importedFile: string, bindings:
   }
 }
 
-const collectImports = (
-  fileInfo: FileInfo,
-  statement: ts.ImportDeclaration,
-  packages: ReadonlyMap<string, string>,
-): void => {
+const collectImports = (fileInfo: FileInfo, statement: ts.ImportDeclaration, packages: Map<string, string>): void => {
   const { importClause, moduleSpecifier } = statement
   if (Predicate.isNullish(importClause) || !ts.isStringLiteral(moduleSpecifier)) {
     return
@@ -148,7 +144,7 @@ const collectExportNames = (fileInfo: FileInfo, publicDeclarations: Set<ts.Node>
   })
 }
 
-const collectFileInfo = (sourceFile: ts.SourceFile, packages: ReadonlyMap<string, string>): FileInfo => {
+const collectFileInfo = (sourceFile: ts.SourceFile, packages: Map<string, string>): FileInfo => {
   const fileInfo: FileInfo = {
     fileName: normalizePathName(sourceFile.fileName),
     imports: new Map(),
