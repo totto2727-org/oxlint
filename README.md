@@ -101,6 +101,9 @@ The upload starts immediately. Give the operation a rejection handler when it ne
 Use `await` when the caller needs the result or must wait for completion.
 The rule reports `void` in an initializer or an expression-bodied arrow function.
 
+All three presets configure `no-magic-numbers` with `ignore: [0, 1]`, `ignoreArrayIndexes: true` and `ignoreDefaultValues: true` in production files, while disabling it in `*.test.ts` and `*.test.tsx` files.
+Only `0` and `1` are ignored as magic numbers; other numeric literals such as `-1`, `2` or `42` must be extracted into named constants.
+
 ### Function style
 
 The shared, application and library presets set both function style rules to `error`.
