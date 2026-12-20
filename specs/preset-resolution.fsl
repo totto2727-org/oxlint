@@ -1,0 +1,228 @@
+// Formal specification of @totto2727/oxlint preset composition and rule resolution.
+// Mirrors src/preset.ts, src/application.ts, src/library.ts, and src/rule-names.ts.
+
+@requirement("REQ-PRESET-000", "Preset composition, mode selection, file-scoped overrides, and rule resolution contract")
+spec PresetResolution {
+  enum Phase {
+    Idle, PresetCreated, Resolved
+  }
+
+  enum PresetMode {
+    Application, Library
+  }
+
+  enum FileKind {
+    SourceFile, TestFile, DeclFile, ConfigFile
+  }
+
+  enum RuleKind {
+    GeneralCustom,
+    VitestHooks,
+    EffectTracing,
+    VitestPlugin,
+    ImportUnambiguous,
+    ImportNoDefaultExport,
+    NoMagicNumbers,
+    OverriddenNative,
+    OptInPlugin
+  }
+
+  enum Severity {
+    Unresolved, Off, Error, ErrorAppTracing, ErrorLibTracing
+  }
+
+  state {
+    phase: Phase,
+    mode: PresetMode,
+    type_aware: Bool,
+    all_native_categories: Bool,
+    opt_in_enabled: Bool,
+    file_kind: FileKind,
+    rule_kind: RuleKind,
+    severity: Severity
+  }
+
+  init {
+    phase = Idle
+    mode = Application
+    type_aware = false
+    all_native_categories = false
+    opt_in_enabled = false
+    file_kind = SourceFile
+    rule_kind = GeneralCustom
+    severity = Unresolved
+  }
+
+  @requirement("REQ-PRESET-001", "createPreset enables all 7 native categories and type-aware linting for the chosen mode")
+  action create_preset(selected_mode: PresetMode, consumer_opt_in: Bool) {
+    requires phase == Idle
+    phase = PresetCreated
+    mode = selected_mode
+    type_aware = true
+    all_native_categories = true
+    opt_in_enabled = consumer_opt_in
+    severity = Unresolved
+    ensures phase == PresetCreated
+    ensures type_aware
+    ensures all_native_categories
+  }
+
+  @requirement("REQ-PRESET-002", "resolve_rule computes effective severity from sharedConfig, modeRules, and file overrides")
+  action resolve_rule(target_file: FileKind, target_rule: RuleKind) {
+    requires phase == PresetCreated
+    phase = Resolved
+    file_kind = target_file
+    rule_kind = target_rule
+
+    if target_rule == GeneralCustom {
+      severity = Error
+    }
+
+    else {
+      if target_rule == EffectTracing {
+        if mode == Application {
+          severity = ErrorAppTracing
+        }
+
+        else {
+          severity = ErrorLibTracing
+        }
+      }
+
+      else {
+        if target_rule == VitestHooks or target_rule == VitestPlugin {
+          if target_file == TestFile {
+            severity = Error
+          }
+
+          else {
+            severity = Off
+          }
+        }
+
+        else {
+          if target_rule == ImportUnambiguous {
+            if target_file == DeclFile {
+              severity = Off
+            }
+
+            else {
+              severity = Error
+            }
+          }
+
+          else {
+            if target_rule == ImportNoDefaultExport {
+              if target_file == ConfigFile {
+                severity = Off
+              }
+
+              else {
+                severity = Error
+              }
+            }
+
+            else {
+              if target_rule == NoMagicNumbers {
+                if target_file == TestFile {
+                  severity = Off
+                }
+
+                else {
+                  severity = Error
+                }
+              }
+
+              else {
+                if target_rule == OverriddenNative {
+                  severity = Off
+                }
+
+                else {
+                  if opt_in_enabled {
+                    severity = Error
+                  }
+
+                  else {
+                    severity = Off
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    ensures phase == Resolved
+    ensures severity != Unresolved
+  }
+
+  @requirement("REQ-PRESET-003", "Reset returns the resolver to Idle for another preset evaluation")
+  action reset() {
+    requires phase == Resolved
+    phase = Idle
+    type_aware = false
+    all_native_categories = false
+    opt_in_enabled = false
+    severity = Unresolved
+    ensures phase == Idle
+  }
+
+  @requirement("REQ-PRESET-004", "Created and resolved presets always keep type-aware linting and all native categories enabled")
+  invariant ActivePresetFlags {
+    (phase == PresetCreated or phase == Resolved) =>(type_aware and all_native_categories)
+  }
+
+  @requirement("REQ-PRESET-005", "Effect tracing rule always matches the selected preset mode")
+  invariant EffectTracingMatchesMode {
+    (phase == Resolved and rule_kind == EffectTracing) =>(
+    (mode == Application and severity == ErrorAppTracing) or(mode == Library and severity == ErrorLibTracing)
+    )
+  }
+
+  @requirement("REQ-PRESET-006", "Vitest plugin and require-vitest-hooks are enabled if and only if the file is a test file")
+  invariant VitestScopedToTests {
+    (phase == Resolved and(rule_kind == VitestHooks or rule_kind == VitestPlugin)) =>(
+    (file_kind == TestFile and severity == Error) or(file_kind != TestFile and severity == Off)
+    )
+  }
+
+  @requirement("REQ-PRESET-007", "import/unambiguous is disabled on declaration files and enabled elsewhere")
+  invariant UnambiguousDisabledInDts {
+    (phase == Resolved and rule_kind == ImportUnambiguous) =>(
+    (file_kind == DeclFile and severity == Off) or(file_kind != DeclFile and severity == Error)
+    )
+  }
+
+  @requirement("REQ-PRESET-008", "import/no-default-export is disabled on tool config files and enabled elsewhere")
+  invariant DefaultExportAllowedInConfigs {
+    (phase == Resolved and rule_kind == ImportNoDefaultExport) =>(
+    (file_kind == ConfigFile and severity == Off) or(file_kind != ConfigFile and severity == Error)
+    )
+  }
+
+  @requirement("REQ-PRESET-009", "no-magic-numbers is disabled on test files and enabled elsewhere")
+  invariant MagicNumbersAllowedInTests {
+    (phase == Resolved and rule_kind == NoMagicNumbers) =>(
+    (file_kind == TestFile and severity == Off) or(file_kind != TestFile and severity == Error)
+    )
+  }
+
+  @requirement("REQ-PRESET-010", "General custom rules are always errors, overridden native rules are always off, and opt-in plugins default off")
+  invariant CustomAndOverrideBounds {
+    ((phase == Resolved and rule_kind == GeneralCustom) =>(severity == Error)) and
+    ((phase == Resolved and rule_kind == OverriddenNative) =>(severity == Off)) and
+    ((phase == Resolved and rule_kind == OptInPlugin and not opt_in_enabled) =>(severity == Off))
+  }
+
+  @requirement("REQ-PRESET-005", "Library tracing mode is reachable")
+  reachable ReachLibraryTracing {
+    phase == Resolved and mode == Library and rule_kind == EffectTracing and severity == ErrorLibTracing
+  }
+
+  @requirement("REQ-PRESET-006", "Vitest hook enforcement on test files is reachable")
+  reachable ReachVitestOnTestFile {
+    phase == Resolved and file_kind == TestFile and rule_kind == VitestHooks and severity == Error
+  }
+}
